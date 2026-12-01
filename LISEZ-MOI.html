@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MathPro Concours — installation et mise en ligne</title>
+<style>
+body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#17201d;background:#fff}
+header{background:#1f3a33;color:#f6f3e8;padding:28px 20px}
+header h1{margin:0;font:700 1.7rem Georgia,serif}header p{margin:6px 0 0;color:#f2c14e;font-weight:600}
+main{max-width:820px;margin:0 auto;padding:10px 20px 40px}
+h2{font:700 1.3rem Georgia,serif;margin:34px 0 8px;padding-left:12px;border-left:6px solid #f2c14e}
+ol li,ul li{margin:6px 0}
+.box{background:#f4f6f3;border:1px solid #dfe5e1;border-radius:12px;padding:14px 18px;margin:12px 0}
+.att{background:#fff6df;border-color:#f2c14e}
+code{background:#eef2ef;padding:1px 6px;border-radius:6px}
+a{color:#8a4f00}
+</style>
+</head>
+<body>
+<header><h1>MathPro Concours</h1><p>Installation, usage hors ligne et mise en ligne</p></header>
+<main>
+
+<h2>1. Ce que contient ce dossier</h2>
+<p>Le dossier <b>MathPro_Concours</b> contient toute l'application : la page <code>index.html</code>, les contenus (cours, 40 sujets types CAPES, 50 sujets QCM IES, exercices, études de cas), l'affichage des formules et les polices. Aucun fichier n'est chargé depuis Internet. Ne renommez pas et ne déplacez pas les fichiers à l'intérieur du dossier.</p>
+
+<h2>2. Utiliser l'application sur un ordinateur, sans connexion</h2>
+<ol>
+<li>Décompressez l'archive <code>MathPro_Concours.zip</code> (clic droit → « Extraire tout »).</li>
+<li>Ouvrez le dossier et double-cliquez sur <code>index.html</code>. L'application s'ouvre dans votre navigateur (Chrome, Edge ou Firefox).</li>
+<li>Ajoutez la page à vos favoris pour la retrouver.</li>
+</ol>
+<p>Vos réponses, scores et observations sont enregistrés dans le navigateur de cet ordinateur.</p>
+
+<h2>3. Mettre l'application en ligne gratuitement</h2>
+<p><b>Méthode recommandée : Netlify Drop</b> (glisser-déposer, aucune compétence technique).</p>
+<ol>
+<li>Créez un compte gratuit sur <b>netlify.com</b> (avec une adresse e-mail ou un compte Google). <i>Sans compte, un site déposé n'est conservé que pendant une heure.</i></li>
+<li>Ouvrez <b>app.netlify.com/drop</b>.</li>
+<li>Faites glisser le dossier <b>MathPro_Concours</b> (décompressé) dans la zone de dépôt.</li>
+<li>Après quelques secondes, le site est en ligne à une adresse se terminant par <code>.netlify.app</code>. Dans les paramètres du site, vous pouvez remplacer le nom attribué automatiquement par un nom plus parlant (par exemple <code>mathpro-concours</code>).</li>
+<li><b>Pour publier une nouvelle version</b> : ouvrez votre site sur Netlify, onglet des déploiements, et faites glisser le nouveau dossier dans la zone prévue. L'adresse ne change pas.</li>
+</ol>
+<div class="box"><b>Autre possibilité : GitHub Pages</b> (compte GitHub gratuit)
+<ol>
+<li>Créez un dépôt public, par exemple <code>mathpro</code>.</li>
+<li>Cliquez sur « uploading an existing file » et faites glisser <b>le contenu</b> du dossier (les fichiers et sous-dossiers, pas le dossier lui-même), puis validez (« Commit changes »).</li>
+<li>Dans <i>Settings → Pages</i>, choisissez « Deploy from a branch », la branche <code>main</code> et le dossier <code>/ (root)</code>, puis « Save ».</li>
+<li>Après quelques minutes, le site est accessible à l'adresse <code>https://votre-nom.github.io/mathpro/</code>.</li>
+</ol></div>
+
+<h2>4. Installer l'application sur un téléphone et l'utiliser hors ligne</h2>
+<ol>
+<li>Avec une connexion, ouvrez l'adresse du site (étape 3) sur le téléphone.</li>
+<li><b>Android (Chrome)</b> : menu ⋮ → « Installer l'application » ou « Ajouter à l'écran d'accueil ». <b>iPhone (Safari)</b> : bouton Partager → « Sur l'écran d'accueil ».</li>
+<li>Laissez l'application ouverte une dizaine de secondes : l'ensemble du contenu, y compris les 50 sujets IES, est enregistré sur le téléphone.</li>
+<li>Ensuite, l'icône <b>MathPro</b> ouvre l'application même sans connexion.</li>
+</ol>
+<p>Quand vous publiez une nouvelle version, les téléphones la récupèrent automatiquement à la connexion suivante (fermez puis rouvrez l'application).</p>
+
+<h2>5. Partager l'application</h2>
+<ul>
+<li><b>Avec Internet</b> : partagez simplement l'adresse du site ; chacun peut l'installer sur son téléphone (étape 4).</li>
+<li><b>Sans Internet</b> : copiez l'archive <code>MathPro_Concours.zip</code> sur une clé USB ou envoyez-la par messagerie ; elle s'ouvre sur ordinateur (étape 2).</li>
+</ul>
+<div class="box att"><b>Sur téléphone</b>, préférez l'adresse en ligne : la plupart des téléphones ouvrent mal une page enregistrée dans leurs fichiers.</div>
+
+<h2>6. Accès libre et abonnement</h2>
+<p>Les cours et un tiers des sujets et des exercices de chaque rubrique sont en accès libre. Le reste est réservé aux abonnés : 5 000 FCFA par mois, 10 000 FCFA par trimestre ou 20 000 FCFA par an.</p>
+<ol>
+<li>Ouvrez la rubrique <b>Abonnement</b> et choisissez votre profil (CAPES ou IES) et votre formule : WhatsApp s'ouvre avec un message prêt à envoyer au +226 79 97 43 00.</li>
+<li>Après le paiement, vous recevez un code d'activation : collez-le dans la rubrique Abonnement et touchez « Activer ».</li>
+<li>Le lien du groupe WhatsApp de votre profil apparaît alors dans la rubrique Abonnement.</li>
+</ol>
+<p>Le code est lié à l'appareil qui a envoyé son « code appareil ». En cas de changement de téléphone ou d'effacement des données du navigateur, demandez un nouveau code.</p>
+
+<h2>7. Données personnelles</h2>
+<p>L'application n'envoie aucune donnée. Les réponses et les scores restent sur l'appareil utilisé ; effacer les données du navigateur les supprime.</p>
+</main>
+</body>
+</html>

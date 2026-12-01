@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MathPro Concours</title>
+<meta name="theme-color" content="#1f3a33">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="lib/fonts.css">
+<style>
+/* VOICE: sérieux, formateur, rassurant — un cahier de préparation d'inspecteur.
+   IDEA: le tableau noir de la salle de classe et le cahier de l'épreuve de pédagogie appliquée.
+   PICTURE: à la craie, le champ triangulaire du vieux Raogo (CAPES 2024) partagé par la droite des milieux.
+   COLOUR and TYPE: ardoise #1f3a33 dominante, papier blanc, craie jaune #f2c14e en accent ; Literata + Source Sans 3.
+   LAYOUT: bandeau ardoise pleine largeur, navigation en ligne défilante, contenus en colonnes souples jusqu'à 1240px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#17201d,#e8eee9);--mute:light-dark(#5a6762,#9fb0a8);
+--slate:light-dark(#1f3a33,#16302a);--slate2:light-dark(#2b4c43,#21443b);--chalk:#f6f3e8;--yel:#f2c14e;
+--card:light-dark(#f4f6f3,#17221e);--line:light-dark(#dfe5e1,#2a3833);--ok:light-dark(#1d7a4a,#5fd09a);--ko:light-dark(#b3261e,#ff8a80);--acc:light-dark(#8a4f00,#f2c14e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:calc(16px * var(--fs,1))}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:1.1875rem}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--slate);color:var(--chalk);position:sticky;top:0;z-index:20}
+.top{display:flex;align-items:center;gap:16px;padding-block:10px}
+.brand{font-family:Literata,serif;font-weight:700;font-size:1.1875rem;white-space:nowrap}
+.brand small{display:block;font:600 0.75rem "Source Sans 3";opacity:.75}
+.skip{position:absolute;left:8px;top:-60px;z-index:99;background:var(--yel);color:#1b1b1b;padding:10px 14px;border-radius:8px;font-weight:700}.skip:focus{top:8px}
+.fs{margin-left:auto;display:flex;gap:4px;flex:none}.fs button{background:none;border:1px solid rgba(246,243,232,.35);color:var(--chalk);border-radius:8px;min-width:40px;min-height:40px;font:700 0.875rem "Source Sans 3",sans-serif;cursor:pointer}.fs button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.pc{margin-left:8px;display:flex;border:1px solid rgba(246,243,232,.35);border-radius:99px;overflow:hidden;flex:none}
+.pc button{background:none;border:0;color:var(--chalk);font-weight:600;font-size:0.875rem;font-family:inherit;padding:8px 14px;min-height:40px;cursor:pointer}
+.pc button.on{background:var(--yel);color:#1b1b1b}
+header .wrap{overflow:hidden}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+nav a{flex:none;text-decoration:none;padding:10px 14px;font-weight:600;font-size:0.9375rem;border-bottom:3px solid transparent;opacity:.85}
+nav a.on{border-color:var(--yel);opacity:1}
+.band{padding:clamp(28px,4vw,56px) 0}
+.hero{background:var(--slate);color:var(--chalk);padding-bottom:clamp(28px,4vw,56px)}
+.hero .g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{font-size:1.0625rem;max-width:62ch;opacity:.92}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:0.9375rem;font-family:inherit;cursor:pointer;text-decoration:none}
+.btn.y{background:var(--yel);border-color:var(--yel);color:#1b1b1b}
+.btn.s{min-height:36px;padding:6px 12px;font-size:0.875rem}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav a:focus-visible,.pc button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin-bottom:6px}.mute{color:var(--mute)}.small{font-size:0.875rem}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.stats div{border-top:2px solid rgba(246,243,232,.35);padding-top:8px}.stats b{display:block;font:700 clamp(24px,3vw,34px) Literata,serif;color:var(--yel)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:7px 14px;min-height:38px;font-weight:600;font-size:0.875rem;font-family:inherit;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--slate);color:var(--chalk);border-color:var(--slate)}
+details{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--bg)}
+summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:center}
+summary::after{content:"+";margin-left:auto;font-size:1.25rem;color:var(--mute)}details[open]>summary::after{content:"–"}
+.dbody{padding:0 16px 16px}
+.retenir{background:light-dark(#fbf3dc,#2b2614);border-left:4px solid var(--yel);padding:10px 14px;border-radius:6px;margin:12px 0}
+.note{color:var(--mute);font-size:0.875rem}
+table.t{width:100%;border-collapse:collapse;font-size:0.9375rem;margin:10px 0}
+.t th,.t td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.t th{background:var(--card)}
+.scroll{overflow-x:auto}
+input,select,textarea{font-size:1rem;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:90px;resize:vertical}
+label{font-weight:600;font-size:0.875rem;display:block;margin:10px 0 4px}
+.pick{display:flex;align-items:center;gap:8px;color:var(--acc);font-size:1.0625rem;font-weight:700;margin:14px 0 6px}.pick::before{content:'';width:6px;height:1.2em;border-radius:3px;background:var(--yel);flex:none}
+select.sel{border:2px solid var(--acc);font-weight:600}
+.tag.lk{background:light-dark(#fff1d6,#3a2e12);color:var(--acc)}.lockc{border:1px dashed var(--acc);background:light-dark(#fffaf0,#1d1a12)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:14px 0}.plan{border:2px solid var(--line);border-radius:16px;padding:18px;background:var(--card)}.plan.best{border-color:var(--yel)}.plan .px{font:700 1.9rem Literata,Georgia,serif;margin:6px 0}.plan .px small{font:600 .9rem "Source Sans 3",sans-serif;color:var(--mute)}
+.devc{font:700 1.5rem ui-monospace,monospace;letter-spacing:.08em;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;display:inline-block}
+.gcard{border:2px solid var(--yel);background:light-dark(#fffaf0,#1d1a12)}.somm li{margin:6px 0}.tw{overflow-x:auto;margin:10px 0}.tw table.t{margin:0;min-width:520px}.fig{margin:14px 0;color:var(--ink)}.figs{overflow-x:auto}.figs svg{display:block;min-width:600px}.fig figcaption{margin-top:6px}
+.guide{margin-top:36px;border:1px solid var(--line);border-left:6px solid var(--yel);border-radius:14px;padding:18px 20px;background:var(--card)}.guide h2{font-size:1.25rem;margin:0 0 8px}.guide ol{margin:0;padding-left:22px}.guide li{margin:6px 0}.guide p{margin:10px 0 0}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 16px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:1rem;font-family:inherit;cursor:pointer;min-height:44px}
+.opt.ok{border-color:var(--ok);background:light-dark(#e6f4ec,#14301f)}.opt.ko{border-color:var(--ko);background:light-dark(#fbe9e7,#3a1a17)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--slate2)}
+.tag{display:inline-block;font-size:0.75rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--line);margin-right:6px}
+.tag.y{background:var(--yel);color:#1b1b1b}
+.res{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.out{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:0.9375rem}
+.essai{background:var(--yel);color:#1b1b1b;font-size:0.8125rem;font-weight:600;padding:4px 0}
+.fam{margin-top:10px}
+.katex{font-size:1.06em}.katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0}.katex .base{white-space:nowrap}
+.dbody,.card{overflow-wrap:anywhere}
+footer{background:var(--slate);color:var(--chalk);padding:24px 0;font-size:0.875rem;margin-top:40px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:16px 0}.tools>div{flex:1 1 220px}.tools .chips{flex:2 1 320px}
+.num{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:99px;background:var(--slate);color:var(--chalk);font-weight:700;font-size:0.875rem;margin-right:8px}
+.card.off{border:2px solid var(--yel)}
+.timer{font:700 1.75rem Literata,serif;font-variant-numeric:tabular-nums}
+@media(max-width:600px){nav{flex-wrap:wrap;overflow:visible}nav a{padding:8px 10px}.shead h1{flex:1 1 100%!important}.top{gap:8px}.brand{font-size:1rem}.fs button{min-width:34px;min-height:36px}.pc button{padding:6px 10px;min-height:36px}.pc{margin-left:4px}}
+@media(max-width:760px){.hero .g{grid-template-columns:1fr}.fig{min-height:230px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.brand small{display:none}}
+@media(max-width:600px){table{font-size:0.8125rem}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;font-weight:700;color:var(--mute);white-space:normal}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.draw{stroke-dasharray:900;stroke-dashoffset:900;animation:d 2.4s ease forwards}@keyframes d{to{stroke-dashoffset:0}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<script defer src="lib/katex/katex.min.js"></script>
+<script defer src="lib/katex/auto-render.min.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header><div class="wrap">
+ <div class="top"><div class="brand">MathPro Concours<small>CAPES professionnel · Inspecteur de l'enseignement secondaire · Mathématiques</small></div>
+ <div class="fs" role="group" aria-label="Taille du texte"><button id="fs-m" aria-label="Réduire la taille du texte">A−</button><button id="fs-p" aria-label="Agrandir la taille du texte">A+</button></div><div class="pc" role="group" aria-label="Parcours"><button id="pc-capes">CAPES</button><button id="pc-ies">IES</button></div></div>
+ <nav id="nav" aria-label="Rubriques"></nav>
+</div><div class="essai"><div class="wrap">Fonctionne sans connexion · vos réponses et observations restent sur cet appareil ; les observations sont regroupées en bas de l'accueil.</div>
+</div></header>
+<main id="main" tabindex="-1"></main>
+<footer><div class="wrap">Burkina Faso · Programmes en vigueur · Conception pédagogique : Yacouba Augustin SAVADOGO, IES. Abonnements et assistance : WhatsApp +226 79 97 43 00.</div></footer>
+
+<script src="app-data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), main=$('#main');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let S={pc:'capes',lu:{},qcm:{},vus:{},rep:{},obs:{},ies:{},iesTrain:[],cs:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem('mpc')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('mpc',JSON.stringify(S))}catch(e){}};
+/* ---------- Données IES et accès abonnés ---------- */
+const IES_CACHE={};window.IES_DATA={};window.IES_ENC={};
+const WA='22679974300',WA_TXT='+226 79 97 43 00';
+const PLANS=[['m','Mensuel','5 000','par mois',''],['t','Trimestriel','10 000','pour 3 mois','soit environ 3 333 FCFA par mois'],['a','Annuel','20 000','pour 12 mois','soit environ 1 667 FCFA par mois · le plus avantageux']];
+const ACC={C:false,I:false,prof:'',exp:0,state:'none',groups:{}};
+const B32='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const b32d=s=>{s=String(s).toUpperCase().replace(/[\s-]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');let bits=0,v=0;const out=[];for(const c of s){const i=B32.indexOf(c);if(i<0)throw new Error('car');v=(v<<5)|i;bits+=5;if(bits>=8){out.push((v>>(bits-8))&255);bits-=8}}return new Uint8Array(out)};
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const hex=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16));
+const DAY0=Date.UTC(2026,0,1),today=()=>Math.floor((Date.now()-DAY0)/864e5);
+const dateOf=d=>new Date(DAY0+d*864e5).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+function devId(){let d='';try{d=localStorage.getItem('mpc_dev')||''}catch(e){}if(!/^[0-9A-Z]{8}$/.test(d)){const r=crypto.getRandomValues(new Uint8Array(8));d=[...r].map(x=>B32[x%32]).join('');try{localStorage.setItem('mpc_dev',d)}catch(e){}}return d}
+const DEV=devId(),DEVF=DEV.slice(0,4)+'-'+DEV.slice(4);
+async function aesDec(raw,b,tl){const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);return new Uint8Array(await crypto.subtle.decrypt(tl?{name:'AES-GCM',iv:new Uint8Array(12),tagLength:tl}:{name:'AES-GCM',iv:b.slice(0,12)},k,tl?b:b.slice(12)))}
+const decJ=async(raw,s)=>JSON.parse(new TextDecoder().decode(await aesDec(raw,b64(s))));
+async function readCode(code){const b=b32d(code);if(b.length<27)throw new Error('court');const p=b[0]&15,exp=(b[1]<<8)|b[2];const prof={1:'C',2:'I',3:'B'}[p];if(!prof)throw new Error('profil');
+ const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(`MPC1|${DEV}|${prof}|${exp}`))).slice(0,16);
+ const keys=await aesDec(h,b.slice(3),64);return {prof,exp,KC:prof!=='I'?keys.slice(0,16):null,KI:prof==='I'?keys.slice(0,16):prof==='B'?keys.slice(16,32):null}}
+let KI=null;
+async function unlock(code){const c=await readCode(code);ACC.prof=c.prof;ACC.exp=c.exp;if(c.exp<today()){ACC.state='expired';return}ACC.state='active';let KE=null;
+ if(c.KC&&!ACC.C){const p=await decJ(c.KC,PREM.C);Object.assign(EXO,p.exo);CAPES_SUJETS.forEach(x=>{delete x.lock});QCM.push(...p.qcm);CAS.forEach(x=>{if(p.cas[x.id]){Object.assign(x,p.cas[x.id]);delete x.lock}});Object.assign(ACC.groups,p.groups);KE=p.E;ACC.C=true}
+ if(c.KI&&!ACC.I){const p=await decJ(c.KI,PREM.I);CAS.forEach(x=>{if(p.cas[x.id]){Object.assign(x,p.cas[x.id]);delete x.lock}});Object.assign(ACC.groups,p.groups);KE=p.E;KI=c.KI;ACC.I=true}
+ if(KE&&!ACC.E){ACC.E=1;const p=await decJ(hex(KE),PREM.E);EMB.forEach((e,i)=>{if(p.emb[i]){Object.assign(e,p.emb[i]);delete e.lock}});if(p.guide){MODULE_G.fiches.forEach((f,i)=>f.c=p.guide[i]);delete MODULE_G.lock}}
+ sujTxt()}
+async function initAcc(){let c='';try{c=localStorage.getItem('mpc_code')||''}catch(e){}if(!c)return;try{await unlock(c)}catch(e){ACC.state='invalid'}}
+async function activate(code){try{await unlock(code)}catch(e){return 'Ce code n\'est pas valable sur cet appareil. Vérifiez-le ou envoyez votre code appareil sur WhatsApp.'}try{localStorage.setItem('mpc_code',code.trim())}catch(e){}return ACC.state==='expired'?'Ce code a expiré le '+dateOf(ACC.exp)+'.':''}
+const hasAcc=pc=>pc==='ies'?ACC.I:ACC.C;
+const iesOpen=k=>IES_FREE(k)||ACC.I;
+function sujTxt(){CAPES_SUJETS.forEach(x=>{x.txt=[x.titre].concat(x.p1.concat(x.p2).map(e=>{const d=EXO[e.k];return e.titre+(d?' '+d.enonce+' '+(d.corrige||''):'')})).join(' ').replace(/<[^>]+>/g,' ').replace(/\\[a-z]+/gi,' ').toLowerCase()})}
+sujTxt();
+const lockTag='<span class="tag lk">🔒 Abonnés</span>';
+const lockBox=()=>`<div class="card lockc"><p style="margin-top:0"><b>Contenu réservé aux abonnés.</b> Un tiers des sujets et des exercices de chaque rubrique est en accès libre ; l'abonnement donne accès à tout le reste.</p><a class="btn y s" href="#abonnement">Voir les abonnements (dès 5 000 FCFA)</a></div>`;
+function loadIES(k){if(IES_CACHE[k])return Promise.resolve(IES_CACHE[k]);
+ const fin=()=>IES_DATA[k]?(IES_CACHE[k]=IES_DATA[k]):IES_ENC[k]&&KI?decJ(KI,IES_ENC[k]).then(d=>IES_CACHE[k]=d):Promise.reject(new Error('verrouillé'));
+ if(IES_DATA[k]||IES_ENC[k])return Promise.resolve(fin());
+ return new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=`data/ies/s${String(k).padStart(2,'0')}.js`;sc.onload=()=>Promise.resolve(fin()).then(res,rej);sc.onerror=()=>rej(new Error('sujet '+k));document.head.appendChild(sc)})}
+async function entrainementIESAsync(dom,n){const ok=[];for(let k=1;k<=IES_NB_SUJETS;k++)if(iesOpen(k))ok.push(k);
+ const ks=new Set();while(ks.size<Math.min(4,ok.length))ks.add(ok[Math.floor(Math.random()*ok.length)]);
+ let pool=[];for(const k of ks)pool=pool.concat((await loadIES(k)).filter(it=>!dom||it.d===dom));
+ const seen=new Set();pool=pool.filter(it=>{const key=it.q+it.o.join('|');if(seen.has(key))return false;seen.add(key);return true});
+ return pool.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]).slice(0,n)}
+const ALLMOD=[MODULE_G,MODULE_PA,MODULE_MP,MODULE_I1,MODULE_I2,MODULE_I3,MODULE_I4,MODULE_I5,...MODULES];
+const modsFor=pc=>(pc==='ies'?MODS_IES:MODS_CAPES).map(id=>ALLMOD.find(m=>m.id===id));
+const KX={delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false,strict:'ignore',ignoredTags:['script','noscript','style','textarea','pre','code','option']};
+const tex=el=>{if(!el)return;if(window.renderMathInElement)renderMathInElement(el,KX);else setTimeout(()=>tex(el),300)};
+window.tex=tex;
+const copyBtn=(id)=>`<button class="btn s" data-copy="${id}">Copier le texte</button>`;
+
+const ROUTES={capes:[['accueil','Accueil'],['cours','Cours'],['sujets','Sujets types'],['entrainement','Entraînement'],['abonnement','Abonnement']],
+ ies:[['accueil','Accueil'],['cours','Cours'],['sujets','Sujets QCM'],['entrainement','Entraînement'],['abonnement','Abonnement']]};
+function setPc(p){S.pc=p;save();$('#pc-capes').classList.toggle('on',p==='capes');$('#pc-ies').classList.toggle('on',p==='ies');$('#nav').innerHTML=ROUTES[p].map(([h,l])=>`<a href="#${h}" data-r="${h}">${l}</a>`).join('');$('#pc-capes').setAttribute('aria-pressed',p==='capes');$('#pc-ies').setAttribute('aria-pressed',p==='ies');document.body.dataset.pc=p;}
+const FS=[0.9,1,1.1,1.2,1.35];const applyFs=()=>{document.documentElement.style.setProperty('--fs',FS[S.fs??1])};applyFs();
+$('#fs-m').onclick=()=>{S.fs=Math.max(0,(S.fs??1)-1);save();applyFs()};$('#fs-p').onclick=()=>{S.fs=Math.min(FS.length-1,(S.fs??1)+1);save();applyFs()};
+$('#pc-capes').onclick=()=>{sujetCur=null;setPc('capes');route()};$('#pc-ies').onclick=()=>{sujetCur=null;setPc('ies');route()};
+
+/* ---------- Délégation d'évènements ---------- */
+document.addEventListener('click',async e=>{
+ const t=e.target.closest('[data-copy],[data-act]');if(!t)return;
+ if(t.dataset.copy){const el=document.getElementById(t.dataset.copy);try{await navigator.clipboard.writeText(el.innerText);t.textContent='Copié'}catch(err){t.textContent='Sélectionnez le texte puis copiez'}return}
+ const a=t.dataset.act;
+ if(a==='lu'){S.lu[t.dataset.k]=1;save();t.textContent='Lue ✓';t.disabled=true}
+ if(a==='ind'){const box=document.getElementById(t.dataset.k);const lis=box.querySelectorAll('li');let n=+box.dataset.n;if(n<lis.length){lis[n].hidden=false;tex(lis[n]);n++;box.dataset.n=n}t.textContent=n<lis.length?`Indice ${n+1} / ${lis.length}`:'Tous les indices sont affichés';if(n>=lis.length)t.disabled=true}
+ if(a==='show'){const el=document.getElementById(t.dataset.k);el.hidden=!el.hidden;t.textContent=el.hidden?t.dataset.l1:t.dataset.l2;if(!el.hidden){tex(el);S.vus[t.dataset.k]=1;save()}}
+});
+
+/* ---------- Mode d'emploi ---------- */
+const GUIDES={
+ cours:{capes:['La première carte, « Réussir son concours », est le guide de méthode réservé aux abonnés : commencez par ses chapitres 1 et 2.','Choisissez ensuite un module : l\'épreuve de pédagogie appliquée, puis les programmes, la didactique, l\'évaluation, la conduite de leçon et les savoirs mathématiques.','Ouvrez les fiches dans l\'ordre ; chacune se lit en quelques minutes.','Cliquez sur « Marquer comme lue » : la barre de chaque module indique votre progression.','Passez ensuite à Entraînement (exercices par thématique) puis aux Sujets types pour vous mettre en condition d\'examen.'],
+  ies:['La première carte, « Réussir son concours », est le guide de méthode réservé aux abonnés : commencez par ses chapitres 1 et 2.','Choisissez ensuite un module : épreuve QCM, contenus du lycée série C, mathématiques académiques, pédagogie appliquée et inspection.','Lisez les fiches dans l\'ordre, puis marquez-les comme lues pour suivre votre progression.','Entraînez-vous ensuite par domaine dans Entraînement, puis composez des sujets complets dans Sujets QCM.']},
+ sujets:{capes:['Filtrez la liste (sujet officiel, situation I ou II, dominante géométrique) ou tapez une notion ou une classe dans la recherche.','Ouvrez un sujet, puis cliquez sur « Démarrer (4 h) » pour composer en temps réel.','Pour chaque exercice, rédigez votre réponse dans « Ma réponse » : elle reste enregistrée sur cet appareil.','En cas de blocage, affichez les indices de correction un par un, avant de consulter le corrigé détaillé.','Comparez votre production au barème ; notez vos remarques dans le champ d\'observations.'],
+  ies:['Choisissez un sujet de 40 items (13 lycée, 13 académiques, 14 pédagogie appliquée).','Choisissez la durée puis cliquez sur « Démarrer ».','Cochez une ou plusieurs propositions par item : plusieurs réponses peuvent être justes.','Cliquez sur « Terminer et corriger » : vous obtenez un score strict (item juste seulement si toutes les bonnes cases et elles seules sont cochées) et un score partiel, puis l\'explication de chaque proposition.','Vos scores sont conservés sur cet appareil et affichés dans la liste des sujets.']},
+ entrainement:{capes:['« Exercices par thématique » : choisissez une thématique dans la liste ; cherchez chaque exercice avant d\'ouvrir le corrigé. Les annales y figurent avec leur origine.','« QCM » : choisissez un module et le nombre de questions, puis lancez ; chaque réponse est suivie d\'une explication.','« Études de cas » : choisissez un domaine, lisez la situation, rédigez votre analyse dans le cadre prévu, puis comparez avec la proposition.'],
+  ies:['« Exercices par thématique » : choisissez une thématique (géométrie du lycée et de la licence, analyse, algèbre, pédagogie…) et cherchez avant d\'ouvrir le corrigé.','« QCM par domaine » : choisissez un domaine et le nombre d\'items ; validez chaque item pour voir la correction détaillée.','« Études de cas d\'inspection » : choisissez un domaine (visite de classe, conseil, formation, pilotage…), rédigez votre réponse puis comparez avec la proposition.']}};
+['sujets','entrainement'].forEach(k=>['capes','ies'].forEach(p=>GUIDES[k][p].push('Les contenus marqués « 🔒 Abonnés » s\'ouvrent avec un code d\'activation : voir la rubrique Abonnement.')));
+function guide(k){const L=(GUIDES[k]||{})[S.pc];if(!L)return '';return `<aside class="guide" aria-labelledby="g-${k}"><h2 id="g-${k}">Mode d'emploi</h2><ol>${L.map(x=>`<li>${x}</li>`).join('')}</ol><p class="small mute">Vos réponses, scores et observations restent sur cet appareil.</p></aside>`}
+const addGuide=k=>{const w=main.querySelector('.band .wrap')||main;w.insertAdjacentHTML('beforeend',guide(k))};
+/* ---------- Indices progressifs ---------- */
+function indicesHtml(L,id){if(!L||!L.length)return '';return `<div class="ind" id="${id}" data-n="0"><button class="btn s" data-act="ind" data-k="${id}">Indice 1 / ${L.length}</button><ol class="small" style="margin:8px 0">${L.map(x=>`<li hidden>${x}</li>`).join('')}</ol></div>`}
+/* ---------- Accueil ---------- */
+function heroSvg(){return `<svg viewBox="0 0 420 300" role="img" aria-label="Le champ triangulaire ABD partagé par la droite des milieux EF">
+<g fill="none" stroke="#f6f3e8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path class="draw" d="M70 70 L370 30 L70 250 Z"/>
+<path class="draw" d="M220 50 L220 140" stroke="#f2c14e"/>
+</g>
+<path d="M220 50 L370 30 L220 140 Z" fill="#f2c14e" fill-opacity=".22"/>
+<g fill="#f6f3e8" font-family="Literata,serif" font-size="20">
+<text x="48" y="66">A</text><text x="376" y="30">D</text><text x="50" y="270">B</text><text x="214" y="40">E</text><text x="228" y="156">F</text>
+<text x="96" y="168" font-size="16" fill-opacity=".85">Asmah ¾</text><text x="262" y="72" font-size="16" fill="#f2c14e">Dénis ¼</text></g>
+<g fill="#f6f3e8" fill-opacity=".7" font-family="Source Sans 3,sans-serif" font-size="14"><text x="24" y="296">CAPES 2024, ex. 2 · aire(DEF) = ¼ aire(ABD)</text></g></svg>`}
+function vAccueil(){
+ const P=PARCOURS[S.pc];
+ if(S.pc==='ies'){
+ const done=Object.keys(S.ies).length;
+ main.innerHTML=`<section class="hero band"><div class="wrap g">
+ <div><span class="tag y">Espace Inspecteur (IES)</span><h1 style="margin-top:10px">Préparer le concours d'Inspecteur de l'enseignement secondaire, option Mathématiques</h1>
+ <p>${esc(P.public)} ${IES_NB_SUJETS} sujets QCM de 40 items corrigés et expliqués, un entraînement par domaine, des synthèses de cours et des exercices corrigés par thématique. La géométrie (plane, lignes de niveau, espace, isométries, coniques) est présente dans chaque sujet, au lycée comme en licence.</p>
+ <div class="row"><a class="btn y" href="#sujets">Composer un sujet QCM</a><a class="btn" href="#entrainement">S'entraîner par domaine</a></div>
+ <div class="stats"><div><b>${IES_NB_SUJETS}</b>sujets de 40 items</div><div><b>2 000</b>items corrigés et expliqués</div><div><b>3</b>domaines : lycée C, licence, pédagogie</div><div><b>${done}</b>sujet(s) composé(s)</div></div></div>
+ <div class="fig">${iesSvg()}</div></div></section>
+ <section class="band"><div class="wrap"><h2>Format de l'épreuve</h2>
+ <div class="grid"><div class="card"><h3>40 items, 5 propositions</h3><p class="small">Chaque item propose 5 réponses (A à E), dont une ou plusieurs sont justes.</p></div>
+ <div class="card"><span class="tag y">1/3</span><h3>Lycée série C</h3><p class="small">Contenus enseignés en 2nde C, 1ère C et Tle C.</p></div>
+ <div class="card"><span class="tag y">1/3</span><h3>Mathématiques académiques</h3><p class="small">Contenus de 1re et 2e années de licence de mathématiques.</p></div>
+ <div class="card"><span class="tag y">1/3</span><h3>Pédagogie appliquée</h3><p class="small">Didactique, APC, évaluation, programmes, encadrement.</p></div></div>
+ <p class="note">Chaque sujet de l'application compte 13 items de lycée, 13 items académiques et 14 items de pédagogie appliquée. Durée et barème officiels à confirmer pour chaque session : la durée est réglable et deux scores sont donnés (strict et partiel).</p></div></section>${obsBlock()}`;bindObs();return}
+ main.innerHTML=`<section class="hero band"><div class="wrap g">
+ <div><span class="tag y">Espace CAPES professionnel</span><h1 style="margin-top:10px">Réussir l'épreuve de pédagogie appliquée en mathématiques</h1>
+ <p>${esc(P.public)} Quarante sujets complets — dont le sujet officiel de 2024 — avec indices de correction et corrigés détaillés, et des exercices emblématiques corrigés par thématique, du post-primaire à la Terminale.</p>
+ <div class="row"><a class="btn y" href="#sujets">Ouvrir un sujet type</a><a class="btn" href="#entrainement">Exercices par thématique</a></div>
+ <div class="stats"><div><b>${CAPES_SUJETS.length}</b>sujets types complets</div><div><b>${CAPES_SUJETS.filter(x=>x.geo).length}</b>sujets à dominante géométrique</div><div><b>${EMB.filter(e=>EMB_THEMES.find(t=>t.k===e.th).pour.includes('capes')).length}</b>exercices emblématiques</div><div><b>${EMB_THEMES.filter(t=>t.pour.includes('capes')).length}</b>thématiques</div></div></div>
+ <div class="fig">${heroSvg()}</div></div></section>
+ <section class="band"><div class="wrap">
+ <h2>${esc(CAPES_FORMAT.titre)}</h2>
+ <h3>Ce qui est évalué</h3>
+ <div class="grid">${CAPES_FORMAT.attendus.map(([a,b])=>`<div class="card"><h3>${a}</h3><p class="small">${b}</p></div>`).join('')}</div>
+ <h3 style="margin-top:28px">Les questions professionnelles types (modèle 2024)</h3>
+ <div class="grid">${EPREUVE.format.map(([a,b])=>`<div class="card"><h3>${a}</h3><p class="small">${b}</p></div>`).join('')}</div>
+ <p class="note">${esc(CAPES_FORMAT.source)}</p></div></section>${obsBlock()}`;bindObs();
+}
+function iesSvg(){const rows=['A','B','C','D','E'];return `<svg viewBox="0 0 420 300" role="img" aria-label="Grille de réponses d'un item QCM à réponses multiples">
+<rect x="40" y="30" width="340" height="240" rx="14" fill="none" stroke="#f6f3e8" stroke-opacity=".5"/>
+<text x="64" y="70" fill="#f6f3e8" font-family="Literata,serif" font-size="20">Item 27</text>
+${rows.map((r,i)=>`<g transform="translate(64,${96+i*34})"><rect width="22" height="22" rx="5" fill="${[0,2,3].includes(i)?'#f2c14e':'none'}" stroke="#f6f3e8"/>${[0,2,3].includes(i)?'<path d="M5 11 l4 5 l8 -10" stroke="#1b1b1b" stroke-width="2.5" fill="none"/>':''}<text x="36" y="17" fill="#f6f3e8" font-family="Source Sans 3,sans-serif" font-size="17">${r}</text><rect x="62" y="7" width="${[220,160,240,190,130][i]}" height="8" rx="4" fill="#f6f3e8" fill-opacity=".35"/></g>`).join('')}
+<text x="64" y="292" fill="#f6f3e8" fill-opacity=".75" font-family="Source Sans 3,sans-serif" font-size="14">Une ou plusieurs réponses justes par item</text></svg>`}
+
+/* ---------- Cours ---------- */
+function vCours(sub){
+ const mods=modsFor(S.pc);
+ if(sub){const m=ALLMOD.find(x=>x.id===sub);if(m&&m.lock){main.innerHTML=guideTeaser(m);tex(main);return}if(m){
+  main.innerHTML=`<section class="band"><div class="wrap"><a class="btn s" href="#cours">← Tous les modules</a>
+  <h1 style="margin-top:16px">${esc(m.titre)}</h1><p class="mute">${esc(m.resume)}</p>
+  ${m.fiches.map((f,i)=>{const k=m.id+'-'+i;return `<details ${i===0?'open':''}><summary><span class="tag">${i+1}</span>${esc(f.t)}${S.lu[k]?' <span class="tag y">lue</span>':''}</summary><div class="dbody">${f.c}<button class="btn s" data-act="lu" data-k="${k}" ${S.lu[k]?'disabled':''}>${S.lu[k]?'Lue ✓':'Marquer comme lue'}</button></div></details>`}).join('')}
+  </div></section>`;addGuide('cours');tex(main);return}}
+ main.innerHTML=`<section class="band"><div class="wrap"><h1>Cours</h1><p class="mute">Modules du parcours ${PARCOURS[S.pc].court}. Changez de parcours en haut à droite.</p>
+ <div class="grid">${mods.map(m=>{const n=m.fiches.length,l=m.fiches.filter((f,i)=>S.lu[m.id+'-'+i]).length;if(m.lock)return `<a class="card gcard" style="text-decoration:none" href="#cours" data-m="${m.id}"><span class="tag y">Nouveau</span>${lockTag}<h3>${esc(m.titre)}</h3><p class="small">${esc(m.resume)}</p><p class="small" style="margin-bottom:0"><b>Découvrir le guide →</b></p></a>`;return `<a class="card" style="text-decoration:none" href="#cours" data-m="${m.id}"><span class="tag">${m.id}</span><h3>${esc(m.titre)}</h3><p class="small mute">${esc(m.resume)}</p><div class="bar" aria-label="${l} fiches lues sur ${n}"><i style="width:${100*l/n}%"></i></div><p class="small mute">${l}/${n} fiches lues</p></a>`}).join('')}</div></div></section>`;
+ addGuide('cours');main.querySelectorAll('[data-m]').forEach(a=>a.onclick=e=>{e.preventDefault();vCours(a.dataset.m);scrollTo(0,0)});
+}
+
+function guideTeaser(m){return `<section class="band"><div class="wrap"><a class="btn s" href="#cours">← Tous les modules</a>
+ <div class="card gcard" style="margin-top:16px"><p style="margin:0 0 6px"><span class="tag y">Réservé aux abonnés</span></p><h1 style="margin:6px 0 10px">Réussir son concours : la méthode qui fait la différence</h1>
+ <p style="font-size:1.08rem">Chaque année, des professeurs solides échouent au CAPES professionnel ou au concours d'IES. <b>Pas faute de connaissances</b> : ils ont commencé trop tard, révisé sans plan, ou perdu leurs moyens le jour de l'épreuve.</p>
+ <p>Ce guide, écrit pour l'enseignant qui prépare son concours <b>en plus de ses cours, de sa famille et de ses charges</b>, vous donne un plan clair sur six mois et les outils pour le tenir.</p>
+ <ul><li>Le <b>calendrier à rebours</b> en 4 phases et la semaine type, prêts à appliquer</li><li>Les techniques pour <b>retenir durablement</b> : révision espacée, cartes flash, cartes mentales</li><li>La <b>méthode du sujet en cinq temps</b> et le carnet d'erreurs</li><li>La stratégie pour le <b>QCM à réponses multiples</b> et pour les épreuves rédigées</li><li>La gestion du <b>stress et du jour J</b>, et 5 fiches outils à recopier</li></ul>
+ <p><b>Offert à tous les abonnés MathPro Concours</b>, CAPES comme IES, en plus de tous les sujets corrigés et du groupe WhatsApp de votre profil.</p>
+ <div class="row"><a class="btn y" href="#abonnement">Je m'abonne et je débloque le guide</a><span class="small mute">dès 5 000 FCFA par mois · 20 000 FCFA pour l'année</span></div></div>
+ ${m.fiches.filter(f=>f.libre).map(f=>`<h2 style="margin-top:26px">${esc(f.t)} <span class="tag">lecture libre</span></h2><div class="card">${f.c}</div>`).join('')}
+ <h2 style="margin-top:26px">Au sommaire</h2><ol class="somm">${m.fiches.map(f=>`<li>${esc(f.t)} ${f.libre?'<span class="tag">lecture libre</span>':lockTag}</li>`).join('')}</ol>
+ <div class="row" style="margin-top:14px"><a class="btn y" href="#abonnement">Je m'abonne et je lis la suite</a></div>
+ </div></section>`}
+/* ---------- Entraînement ---------- */
+
+/* ---------- Sujets (CAPES : sujets types ; IES : sujets QCM) ---------- */
+let sujetCur=null,iesDur=120,tmr=null;
+const LET='ABCDE';
+function vSujets(){ if(S.pc==='ies') return sujetCur?vSujetIES(sujetCur):listIES(); return sujetCur?vSujetCAPES(sujetCur):listCAPES(); }
+let csF={f:'tous',q:''};
+function listCAPES(){
+ const F=[['tous','Tous'],['off','Sujet officiel 2024'],['I','Situation I (2 exercices + partie 2)'],['II','Situation II (3 exercices + partie 2)'],['geo','Dominante géométrique']];
+ main.innerHTML=`<section class="band"><div class="wrap"><h1>Sujets types CAPES</h1><p class="mute">${CAPES_SUJETS.length} sujets complets : le sujet officiel de la session 2024 et ${CAPES_SUJETS.length-1} sujets types. Chaque exercice comporte un barème avec indices de correction et un corrigé détaillé.</p>
+ <div class="tools"><div class="chips" role="group" aria-label="Filtrer les sujets">${F.map(([k,l])=>`<button class="chip ${csF.f===k?'on':''}" data-f="${k}" aria-pressed="${csF.f===k}">${l}</button>`).join('')}</div>
+ <div><label class="pick" for="csq">Rechercher un sujet (notion, classe…)</label><input class="sel" id="csq" type="search" value="${esc(csF.q)}" placeholder="ex. Thalès, espace, 5e, barycentre"></div></div>
+ <p class="small mute" id="csn" aria-live="polite"></p><div class="grid" id="csl"></div></div></section>`;
+ const draw=()=>{const q=norm(csF.q.trim());const L=CAPES_SUJETS.filter(x=>(csF.f==='tous'||(csF.f==='off'&&x.officiel)||(csF.f==='geo'&&x.geo)||x.situation===csF.f)&&(!q||norm(x.titre+' '+x.txt).includes(q)));
+  $('#csn').textContent=L.length+' sujet'+(L.length>1?'s':'')+' affiché'+(L.length>1?'s':'');
+  $('#csl').innerHTML=L.map(x=>{const fait=Object.keys(S.cs).some(k=>k.startsWith(x.id+'-')&&S.cs[k]);return `<div class="card ${x.officiel?'off':''}"><p style="margin:0 0 8px">${x.officiel?'<span class="tag y">Officiel · 2024</span>':`<span class="num" aria-hidden="true">${x.num}</span><span class="tag y">Situation ${x.situation}</span>`}${x.geo?'<span class="tag">Géométrie</span>':''}${x.lock?lockTag:''}${fait?'<span class="tag">Commencé</span>':''}</p><h3>${x.officiel?'':'Sujet type n°'+x.num+' — '}${esc(x.titre)}</h3><ul class="small mute" style="padding-left:18px;margin:6px 0 12px">${x.p1.concat(x.p2).map(e=>`<li>${esc(e.titre)} (${String(e.pts).replace('.',',')} pts)</li>`).join('')}</ul>${x.lock?`<a class="btn s" href="#abonnement">🔒 Réservé aux abonnés</a>`:`<button class="btn s y" data-cs="${x.id}">Ouvrir le sujet${x.officiel?'':' n°'+x.num}</button>`}</div>`}).join('')||'<p>Aucun sujet ne correspond.</p>';
+  $('#csl').querySelectorAll('[data-cs]').forEach(b=>b.onclick=()=>{sujetCur=b.dataset.cs;vSujets();scrollTo(0,0);main.focus({preventScroll:true})});tex($('#csl'))};
+ main.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{csF.f=b.dataset.f;main.querySelectorAll('[data-f]').forEach(c=>{c.classList.toggle('on',c===b);c.setAttribute('aria-pressed',c===b)});draw()});
+ $('#csq').oninput=e=>{csF.q=e.target.value;draw()};addGuide('sujets');draw();
+}
+function exCAPES(x,ex,key,num){
+ return `<details><summary><span class="num" aria-label="Exercice ${num}">${num}</span><span>${esc(ex.titre)} <span class="tag y">${String(ex.pts).replace('.',',')} pts</span></span></summary><div class="dbody">
+ <div>${ex.enonce}</div><p><b>Travail à faire</b></p><ol>${ex.travail.map(([t,pt])=>`<li>${t} <span class="tag">${pt} pt${pt>1?'s':''}</span></li>`).join('')}</ol>
+ <label for="cs-${key}">Ma réponse</label><textarea id="cs-${key}" data-cs-rep="${key}">${esc(S.cs[key]||'')}</textarea>
+ ${indicesHtml(ex.indices,'ind-'+key)}
+ <p class="row"><button class="btn s" data-act="show" data-k="cc-${key}" data-l1="Voir le corrigé détaillé" data-l2="Masquer le corrigé">Voir le corrigé détaillé</button></p>
+ <div id="cc-${key}" hidden class="card">${ex.corrige}</div>
+ <label for="obs-${key}">Mes observations sur cet exercice et son corrigé</label><textarea id="obs-${key}" data-obsk="${key}">${esc(S.obs[key]||'')}</textarea></div></details>`;
+}
+function vSujetCAPES(id){
+ const x0=CAPES_SUJETS.find(y=>y.id===id);clearInterval(tmr);let left=4*3600;if(!x0||x0.lock){sujetCur=null;location.hash='abonnement';return}
+ const x={...x0,p1:x0.p1.map(e=>({...EXO[e.k],pts:e.pts})),p2:x0.p2.map(e=>({...EXO[e.k],pts:e.pts}))};
+ const i=CAPES_SUJETS.indexOf(x),prev=CAPES_SUJETS[i-1],next=CAPES_SUJETS[i+1];
+ const parts=x.officiel?`<h2 style="margin-top:20px">Sujet de la session 2024 <span class="tag">format d'origine : 4 exercices, 20 points</span></h2>${x.p1.map((ex,k)=>exCAPES(x,ex,x.id+'-p1-'+k,k+1)).join('')}`
+ :`<h2 style="margin-top:20px">Première partie <span class="tag">programmes, didactique et pédagogie</span></h2>
+ ${x.p1.map((ex,k)=>exCAPES(x,ex,x.id+'-p1-'+k,k+1)).join('')}
+ <h2 style="margin-top:28px">Deuxième partie <span class="tag">maîtrise de la discipline</span></h2>
+ ${x.p2.map((ex,k)=>exCAPES(x,ex,x.id+'-p2-'+k,x.p1.length+k+1)).join('')}`;
+ main.innerHTML=`<section class="band"><div class="wrap"><div class="row"><button class="btn s" id="back">← Tous les sujets</button>${prev?`<button class="btn s" data-go="${prev.id}">‹ Sujet précédent</button>`:''}${next?`<button class="btn s" data-go="${next.id}">Sujet suivant ›</button>`:''}</div>
+ <div class="row shead" style="margin-top:16px"><h1 style="flex:1;margin:0">${x.officiel?'':'Sujet type n°'+x.num+' — '}${esc(x.titre)}</h1><span class="timer" id="tm" aria-label="Temps restant"></span><button class="btn s" id="tgo">Démarrer (4 h)</button></div>
+ <p class="mute">${x.officiel?'Sujet officiel':'Situation '+x.situation} · Ouvrez chaque exercice, rédigez votre réponse, demandez les indices un par un si besoin, puis comparez avec le corrigé détaillé. <button class="btn s" id="openall">Tout déplier</button></p>
+ ${parts}</div></section>`;
+ const f=()=>{const h=Math.floor(left/3600),m=Math.floor(left%3600/60),sec=left%60;$('#tm').textContent=`${h}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`};f();
+ $('#tgo').onclick=()=>{clearInterval(tmr);tmr=setInterval(()=>{left=Math.max(0,left-1);f();if(!left)clearInterval(tmr)},1000);$('#tgo').textContent='En cours'};
+ $('#openall').onclick=e=>{const ds=main.querySelectorAll('details');const o=[...ds].some(d=>!d.open);ds.forEach(d=>d.open=o);e.target.textContent=o?'Tout replier':'Tout déplier'};
+ main.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{sujetCur=b.dataset.go;vSujets();scrollTo(0,0);main.focus({preventScroll:true})});
+ $('#back').onclick=()=>{sujetCur=null;clearInterval(tmr);vSujets();main.focus({preventScroll:true})};addGuide('sujets');tex(main);
+}
+function listIES(){
+ main.innerHTML=`<section class="band"><div class="wrap"><h1>Sujets QCM — Inspecteur</h1><p class="mute">${IES_NB_SUJETS} sujets de 40 items dont 13 portent sur des contenus enseignés au lycée série C, 13 sur des contenus académiques et 14 sur la pédagogie appliquée. Chaque item a 5 propositions, une ou plusieurs justes.</p>
+ <div class="grid">${Array.from({length:IES_NB_SUJETS},(_,i)=>i+1).map(k=>{const r=S.ies[k];if(!iesOpen(k))return `<div class="card"><h3>Sujet n°${k} ${lockTag}</h3><p class="small mute">40 items corrigés et expliqués</p><a class="btn s" href="#abonnement">🔒 Réservé aux abonnés</a></div>`;return `<div class="card"><h3>Sujet n°${k}</h3><p class="small mute">${r?`Composé le ${r.date} · score strict ${r.strict}/40 · partiel ${r.partial}/40`:'Non composé'}</p><button class="btn s ${r?'':'y'}" data-is="${k}">${r?'Recomposer ou revoir':'Composer'}</button></div>`}).join('')}</div>
+ <p class="note">Chaque sujet compte 40 items : 13 de lycée série C, 13 académiques (licence 1 et 2), 14 de pédagogie appliquée. Les items de calcul sont produits avec des valeurs propres à chaque sujet et vérifiés par calcul exact ; les items rédigés (définitions, théorèmes, didactique) reviennent dans plusieurs sujets.</p></div></section>`;
+ addGuide('sujets');main.querySelectorAll('[data-is]').forEach(b=>b.onclick=()=>{sujetCur=+b.dataset.is;vSujets();scrollTo(0,0)});
+}
+const scoreItem=(it,sel)=>{const c=new Set(it.a);let tp=0,fp=0;sel.forEach(i=>c.has(i)?tp++:fp++);const strict=(tp===c.size&&fp===0)?1:0;const partial=Math.max(0,(tp-fp)/c.size);return {strict,partial};};
+function itemHTML(it,n,mode,sel){
+ const dom={L:'Lycée C',A:'Académique',P:'Pédagogie'}[it.d];
+ return `<div class="card qi" data-i="${n}" style="margin:12px 0"><p class="small mute">Item ${n+1} · <span class="tag">${dom}</span><span class="tag">${esc(it.t)}</span></p><h3>${it.q}</h3>
+ ${it.o.map((o,j)=>{const ok=it.a.includes(j),ch=sel&&sel.includes(j);const cls=mode==='corr'?(ok?'ok':(ch?'ko':'')):'';return `<label class="opt ${cls}" style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" data-o="${j}" ${ch?'checked':''} ${mode==='corr'?'disabled':''} style="width:20px;min-height:20px;margin-top:3px"><span><b>${LET[j]}.</b> ${o}</span></label>`}).join('')}
+ ${mode==='corr'?(()=>{const sc=scoreItem(it,sel||[]);return `<p class="retenir"><b>${sc.strict?'Item juste.':'Item faux.'}</b> Réponse(s) correcte(s) : <b>${it.a.map(i=>LET[i]).join(', ')}</b>${sel&&sel.length?' · vous avez coché : '+sel.map(i=>LET[i]).join(', '):' · aucune case cochée'}.<br>${it.e}</p>`})():''}</div>`;
+}
+async function vSujetIES(k){
+ main.innerHTML='<section class="band"><div class="wrap"><p class="mute">Chargement du sujet…</p></div></section>';
+ if(!iesOpen(k)){sujetCur=null;location.hash='abonnement';return}
+ let items;try{items=await loadIES(k)}catch(e){main.innerHTML='<section class="band"><div class="wrap"><p>Sujet indisponible.</p></div></section>';return}
+ if(sujetCur!==k)return;clearInterval(tmr);let left=iesDur*60;
+ main.innerHTML=`<section class="band"><div class="wrap"><button class="btn s" id="back">← Tous les sujets</button>
+ <div class="row" style="margin-top:16px"><h1 style="flex:1;margin:0">Sujet QCM n°${k}</h1><span class="timer" id="tm"></span></div>
+ <div class="row"><label class="pick" for="dur" style="margin:0">Choisir la durée</label><select class="sel" id="dur" style="width:auto">${[60,90,120,150,180].map(d=>`<option value="${d}" ${d===iesDur?'selected':''}>${d} min</option>`).join('')}</select><button class="btn s" id="tgo">Démarrer</button><button class="btn s" id="seekey">Voir le corrigé sans composer</button></div>
+ <div id="qlist">${items.map((it,n)=>(n===0?'<h2 style="margin-top:20px">Lycée série C</h2>':n===13?'<h2 style="margin-top:28px">Mathématiques académiques</h2>':n===26?'<h2 style="margin-top:28px">Pédagogie appliquée</h2>':'')+itemHTML(it,n,'q')).join('')}</div>
+ <p class="row"><button class="btn y" id="fin">Terminer et corriger</button></p><div id="res"></div>
+ <label for="obs-ies-${k}">Mes observations sur ce sujet</label><textarea id="obs-ies-${k}" data-obsk="ies-${k}">${esc(S.obs['ies-'+k]||'')}</textarea></div></section>`;addGuide('sujets');
+ const f=()=>{const h=Math.floor(left/3600),m=Math.floor(left%3600/60),sec=left%60;$('#tm').textContent=`${h}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`};f();
+ $('#dur').onchange=e=>{iesDur=+e.target.value;left=iesDur*60;f()};
+ $('#tgo').onclick=()=>{clearInterval(tmr);tmr=setInterval(()=>{left=Math.max(0,left-1);f();if(!left){clearInterval(tmr);$('#fin').click()}},1000);$('#tgo').textContent='En cours'};
+ const correct=(record)=>{clearInterval(tmr);const sels=[...main.querySelectorAll('.qi')].map(q=>[...q.querySelectorAll('input:checked')].map(x=>+x.dataset.o));let st=0,pa=0;items.forEach((it,n)=>{const sc=scoreItem(it,sels[n]);st+=sc.strict;pa+=sc.partial});pa=Math.round(pa*10)/10;
+  const by={L:[0,0],A:[0,0],P:[0,0]};items.forEach((it,n)=>{by[it.d][0]+=scoreItem(it,sels[n]).strict;by[it.d][1]++});
+  $('#qlist').innerHTML=items.map((it,n)=>(n===0?'<h2 style="margin-top:20px">Lycée série C</h2>':n===13?'<h2 style="margin-top:28px">Mathématiques académiques</h2>':n===26?'<h2 style="margin-top:28px">Pédagogie appliquée</h2>':'')+itemHTML(it,n,'corr',sels[n])).join('');
+  if(record){S.ies[k]={strict:st,partial:pa,date:new Date().toLocaleDateString('fr-FR')};save()}
+  $('#res').innerHTML=`<div class="card"><h2>${record?`Score : ${st}/40 (strict) · ${pa}/40 (partiel)`:'Corrigé du sujet'}</h2>${record?`<p>Lycée C : ${by.L[0]}/${by.L[1]} · Académique : ${by.A[0]}/${by.A[1]} · Pédagogie appliquée : ${by.P[0]}/${by.P[1]}</p><p class="small mute">Strict : l'item compte si toutes les bonnes réponses, et elles seules, sont cochées. Partiel : (bonnes cochées − fausses cochées) / nombre de bonnes, minimum 0.</p>`:''}
+  <div class="out" id="key-${k}">${esc('CORRIGÉ — Sujet QCM IES n°'+k+'\n'+items.map((it,n)=>'Item '+(n+1)+' : '+it.a.map(i=>LET[i]).join(', ')).join('\n'))}</div><p>${copyBtn('key-'+k)}</p></div>`;
+  $('#fin').hidden=true;$('#seekey').hidden=true;tex(main);$('#res').scrollIntoView({behavior:'smooth'});};
+ $('#fin').onclick=()=>correct(true);$('#seekey').onclick=()=>correct(false);
+ $('#back').onclick=()=>{sujetCur=null;clearInterval(tmr);vSujets()};tex(main);
+}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.csRep){S.cs[t.dataset.csRep]=t.value;save()}if(t.dataset.obsk){S.obs[t.dataset.obsk]=t.value;save()}});
+
+let ent='emb',Q=null,embT='';
+function embRender(box){const th=EMB_THEMES.filter(t=>t.pour.includes(S.pc));if(!th.some(t=>t.k===embT))embT=th[0].k;
+ const L=EMB.filter(e=>e.th===embT),cnt=k=>EMB.filter(e=>e.th===k).length;
+ box.innerHTML=`<p class="mute">Exercices emblématiques corrigés, classés par thématique et par niveau (du post-primaire à la licence). Les annales du CAPES, du CPES et de l'IES y sont intégrées avec leur origine. Cherchez avant d'ouvrir le corrigé.</p>
+ <div class="tools"><div><label class="pick" for="embsel">Choisir une thématique</label><select class="sel" id="embsel">${th.map(t=>`<option value="${t.k}" ${t.k===embT?'selected':''}>${esc(t.t)} (${cnt(t.k)})</option>`).join('')}</select></div></div>
+ <h2 style="margin-top:8px">${esc(th.find(t=>t.k===embT).t)} <span class="tag">${L.length} exercices</span>${L.some(x=>x.lock)?`<span class="tag">${L.filter(x=>!x.lock).length} en accès libre</span>`:''}</h2>
+ <div>${L.map((x,i)=>`<details ${i===0?'open':''}><summary><span class="num" aria-hidden="true">${i+1}</span><span>${x.t} <span class="tag">${esc(x.niv||'')}</span>${x.src?`<span class="tag y">${esc(x.src)}</span>`:''}${x.lock?lockTag:''}</span></summary><div class="dbody">${x.lock?lockBox():`<div>${x.e}</div><button class="btn s" data-act="show" data-k="emb-${embT}-${i}" data-l1="Voir le corrigé" data-l2="Masquer le corrigé">Voir le corrigé</button><div id="emb-${embT}-${i}" hidden class="card" style="margin-top:10px">${x.c}</div>`}</div></details>`).join('')}</div>`;
+ tex(box);$('#embsel').onchange=e=>{embT=e.target.value;embRender(box);$('#embsel').focus()};}
+let casD='';
+function casRender(box){const L0=CAS.filter(x=>x.pc===S.pc);const doms=[...new Set(L0.map(x=>x.dom))];if(casD&&!doms.includes(casD))casD='';
+ const L=L0.filter(x=>!casD||x.dom===casD);
+ box.innerHTML=`<p class="mute">${L0.length} études de cas ${S.pc==='ies'?'d\'inspection, d\'encadrement et de conseil':'de classe'} : lisez la situation, rédigez votre analyse (elle reste enregistrée sur cet appareil), puis comparez avec la proposition.</p>
+ <div class="tools"><div><label class="pick" for="casd">Choisir un domaine</label><select class="sel" id="casd"><option value="">Tous les domaines (${L0.length})</option>${doms.map(d=>`<option value="${esc(d)}" ${d===casD?'selected':''}>${esc(d)} (${L0.filter(x=>x.dom===d).length})</option>`).join('')}</select></div></div>
+ ${L.map((x,i)=>{const k='cas-'+x.id;return `<details><summary><span class="num" aria-hidden="true">${i+1}</span><span>${esc(x.t)} <span class="tag">${esc(x.dom)}</span>${x.pc==='capes'?`<span class="tag">${esc(x.niv)}</span>`:''}${x.lock?lockTag:''}</span></summary><div class="dbody">${x.lock?lockBox():`<div>${x.s}</div><p class="retenir"><b>Travail demandé.</b> ${esc(x.q)}</p><label for="r-${k}">Mon analyse</label><textarea id="r-${k}" data-cs-rep="${k}" placeholder="Rédigez votre analyse avant de consulter la proposition">${esc(S.cs[k]||'')}</textarea><p><button class="btn s" data-act="show" data-k="${k}" data-l1="Voir une proposition" data-l2="Masquer la proposition">Voir une proposition</button></p><div id="${k}" hidden class="card">${x.r}</div>`}</div></details>`}).join('')}`;
+ tex(box);$('#casd').onchange=e=>{casD=e.target.value;casRender(box);$('#casd').focus()};}
+function vEntr(){
+ if(S.pc==='ies') return vEntrIES();
+ if(ent==='exos')ent='emb';const tabs=[['emb','Exercices par thématique'],['qcm','QCM'],['cas','Études de cas']];
+ main.innerHTML=`<section class="band"><div class="wrap"><h1>Entraînement</h1><div class="chips">${tabs.map(([k,l])=>`<button class="chip ${ent===k?'on':''}" data-t="${k}">${l}</button>`).join('')}</div><div id="ebox" style="margin-top:20px"></div></div></section>`;
+ main.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ent=b.dataset.t;Q=null;vEntr()});
+ const box=$('#ebox');addGuide('entrainement');
+ if(ent==='emb'){embRender(box);return}
+ if(ent==='qcm'){
+  const mods=modsFor(S.pc).filter(m=>QCM.some(q=>q.m===m.id));
+  box.innerHTML=`<div class="f2"><div><label class="pick" for="qm">Choisir un module</label><select class="sel" id="qm"><option value="">Tous les modules du parcours</option>${mods.map(m=>`<option value="${m.id}">${m.id} — ${esc(m.titre)}</option>`).join('')}</select></div><div><label class="pick" for="qn">Choisir le nombre de questions</label><select class="sel" id="qn"><option>10</option><option>20</option><option>40</option></select></div></div><p><button class="btn y" id="qgo">Lancer le QCM</button></p>${ACC.C?'':`<p class="small mute">Accès libre : ${QCM.length} questions sur ${QCM_TOTAL}. <a href="#abonnement">L'abonnement donne accès à toutes les questions.</a></p>`}<div id="qz"></div>`;
+  $('#qgo').onclick=()=>{const m=$('#qm').value;const ids=modsFor(S.pc).map(x=>x.id);let pool=QCM.filter(q=>m?q.m===m:ids.includes(q.m));pool=pool.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]).slice(0,+$('#qn').value);Q={L:pool,i:0,ok:0,m:m||'mix'};qShow()};
+ }
+
+ if(ent==='cas'){casRender(box)}
+
+}
+function qShow(){
+ const z=$('#qz');if(!Q.L.length){z.innerHTML='<p>Aucune question pour ce module.</p>';return}
+ if(Q.i>=Q.L.length){const pc=Math.round(100*Q.ok/Q.L.length);(S.qcm[Q.m]=S.qcm[Q.m]||[]).push(pc);save();z.innerHTML=`<div class="card"><h2>${Q.ok} / ${Q.L.length}</h2><p>${pc>=75?'Très bon niveau : passez aux sujets types.':pc>=50?'Base correcte : relisez les fiches des questions manquées.':'Reprenez les fiches du module avant de recommencer.'}</p><button class="btn y" id="qagain">Nouveau QCM</button></div>`;$('#qagain').onclick=()=>$('#qgo').click();return}
+ const q=Q.L[Q.i];
+ z.innerHTML=`<div class="card"><p class="small mute">Question ${Q.i+1} / ${Q.L.length} · ${q.m}</p><div class="bar"><i style="width:${100*Q.i/Q.L.length}%"></i></div><h3 style="margin-top:14px">${q.q}</h3>${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}<div id="qe"></div></div>`;
+ tex(z);
+ z.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(z.dataset.done==='1')return;z.dataset.done='1';const j=+b.dataset.j;if(j===q.a)Q.ok++;z.querySelectorAll('.opt').forEach((x,k)=>{if(k===q.a)x.classList.add('ok');else if(k===j)x.classList.add('ko')});$('#qe').innerHTML=`<p class="retenir">${j===q.a?'<b>Exact.</b> ':'<b>Non.</b> '}${q.e}</p><button class="btn y" id="qn2">Question suivante</button>`;tex($('#qe'));$('#qn2').onclick=()=>{z.dataset.done='0';Q.i++;qShow()}});
+}
+
+/* ---------- Ateliers ---------- */
+const OBS=[['Préparation','Fiche disponible, objectifs formulés, conformité à la progression'],['Maîtrise du contenu','Exactitude scientifique, rigueur du langage'],['Démarche','Situation de départ, recherche des élèves, mise en commun'],['Interactions','Participation du plus grand nombre, exploitation des erreurs'],['Institutionnalisation','Trace écrite claire, courte, décontextualisée'],['Évaluation','Vérification des acquis en cours et fin de séance'],['Gestion de classe','Temps, tableau, discipline, organisation des groupes'],['Documents','Cahier de textes, cahiers d\'élèves, devoirs et corrections']];
+
+let entI='emb',QI=null;
+function vEntrIES(){
+ const tabs=[['emb','Exercices par thématique'],['qcm','QCM par domaine'],['cas','Études de cas d\'inspection']];
+ main.innerHTML=`<section class="band"><div class="wrap"><h1>Entraînement — Inspecteur</h1><div class="chips">${tabs.map(([k,l])=>`<button class="chip ${entI===k?'on':''}" data-t="${k}">${l}</button>`).join('')}</div><div id="ebox" style="margin-top:20px"></div></div></section>`;
+ main.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{entI=b.dataset.t;QI=null;vEntrIES()});
+ const box=$('#ebox');addGuide('entrainement');
+ if(entI==='emb'){embRender(box);return}
+ if(entI==='cas'){casRender(box);return}
+ box.innerHTML=`<div class="f2"><div><label class="pick" for="qd">Choisir un domaine</label><select class="sel" id="qd"><option value="">Les trois domaines</option>${Object.entries(IES_DOMAINES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div><div><label class="pick" for="qn">Choisir le nombre d'items</label><select class="sel" id="qn"><option>10</option><option>20</option><option>40</option></select></div></div><p><button class="btn y" id="qgo">Lancer l'entraînement</button></p>${ACC.I?'':`<p class="small mute">Accès libre : items des ${Math.ceil(IES_NB_SUJETS/3)} sujets gratuits. <a href="#abonnement">L'abonnement ouvre les ${IES_NB_SUJETS} sujets.</a></p>`}<div id="qz"></div>`;
+ $('#qgo').onclick=async()=>{$('#qz').innerHTML='<p class="mute">Préparation des items…</p>';let L;try{L=await entrainementIESAsync($('#qd').value,+$('#qn').value)}catch(e){$('#qz').innerHTML='<p>Items indisponibles.</p>';return}QI={L,i:0,ok:0,d:$('#qd').value||'mix'};qiShow()};
+}
+function qiShow(){
+ const z=$('#qz');
+ if(QI.i>=QI.L.length){const pc=Math.round(100*QI.ok/QI.L.length);S.iesTrain.push({d:QI.d,n:QI.L.length,pc,date:new Date().toLocaleDateString('fr-FR')});save();z.innerHTML=`<div class="card"><h2>${QI.ok} / ${QI.L.length} items justes</h2><p>${pc>=75?'Très bon niveau : passez aux sujets complets.':pc>=50?'Base correcte : reprenez les explications des items manqués.':'Revoyez les synthèses de cours du domaine.'}</p><button class="btn y" id="again">Nouvel entraînement</button></div>`;$('#again').onclick=()=>$('#qgo').click();return}
+ const it=QI.L[QI.i];
+ z.innerHTML=`<div class="bar"><i style="width:${100*QI.i/QI.L.length}%"></i></div>${itemHTML(it,QI.i,'q')}<p class="row"><button class="btn y" id="val">Valider</button></p>`;tex(z);
+ $('#val').onclick=()=>{const sel=[...z.querySelectorAll('.qi input:checked')].map(x=>+x.dataset.o);if(scoreItem(it,sel).strict)QI.ok++;z.innerHTML=`${itemHTML(it,QI.i,'corr',sel)}<p class="row"><button class="btn y" id="nx">Item suivant</button></p>`;tex(z);$('#nx').onclick=()=>{QI.i++;qiShow()}};
+}
+
+/* ---------- Suivi ---------- */
+function obsText(){const L=[];const cl=t=>String(t).replace(/\\\(|\\\)/g,'');
+ if(S.obs.general&&S.obs.general.trim())L.push('Observations générales\n'+S.obs.general.trim());
+ ANNALES_R.forEach(a=>{if(S.obs[a.n]&&S.obs[a.n].trim())L.push(`Annale — Exercice n°${a.n} (${a.origine}) — ${cl(a.titre)}\n${S.obs[a.n].trim()}`)});
+ CAPES_SUJETS.forEach(x=>[['p1',x.p1],['p2',x.p2]].forEach(([pp,arr])=>arr.forEach((ex,i)=>{const k=x.id+'-'+pp+'-'+i;if(S.obs[k]&&S.obs[k].trim())L.push(`${x.titre} — ${pp==='p1'?'Partie 1':'Partie 2'}, exercice ${i+1} (${cl(ex.titre)})\n${S.obs[k].trim()}`)})));
+ for(let k=1;k<=IES_NB_SUJETS;k++){const o=S.obs['ies-'+k];if(o&&o.trim())L.push(`Sujet QCM IES n°${k}\n${o.trim()}`)}
+ return L.length?"OBSERVATIONS — MathPro Concours (version d'essai)\n\n"+L.join('\n\n'):'Aucune observation pour le moment.'}
+function obsBlock(){return `<section class="band" style="padding-top:0"><div class="wrap"><h2>Mes observations sur la version d'essai</h2><p class="mute">Les observations saisies sous les exercices et les sujets sont regroupées ici, avec vos remarques générales. Copiez le texte pour le transmettre.</p><label for="obsg">Observations générales (navigation, contenus, présentation…)</label><textarea id="obsg" data-obsg="">${esc(S.obs.general||'')}</textarea><div class="out" id="obsall" style="margin-top:12px">${esc(obsText())}</div><p class="row">${copyBtn('obsall')}<button class="btn s" id="obsref">Actualiser</button></p></div></section>`}
+function bindObs(){const b=$('#obsref');if(b)b.onclick=()=>{$('#obsall').textContent=obsText()}}
+/* ---------- Abonnement ---------- */
+let aboMsg='',aboProf=null;
+const PROFN={capes:'CAPES professionnel',ies:'Inspecteur (IES)'};
+const GRPN={capes:'groupe WhatsApp CAPES Pro 2026-2027',ies:'groupe WhatsApp IES 2026-2027'};
+function offre(pc){const th=EMB_THEMES.filter(t=>t.pour.includes(pc)).map(t=>t.k);const E=EMB.filter(e=>th.includes(e.th)),C=CAS.filter(x=>x.pc===pc);
+ const f=(a,b)=>`<b>${a}</b> en accès libre sur <b>${b}</b>`;
+ return pc==='capes'?[`Sujets types complets : ${f(CAPES_SUJETS.filter(x=>!x.lock).length,CAPES_SUJETS.length)}`,`Exercices par thématique : ${f(E.filter(e=>!e.lock).length,E.length)}`,`Questions de QCM : ${f(ACC.C?QCM_TOTAL:QCM.length,QCM_TOTAL)}`,`Études de cas : ${f(C.filter(x=>!x.lock).length,C.length)}`,'Guide <b>« Réussir son concours »</b> : 9 chapitres et 5 fiches outils, réservé aux abonnés','Cours : tous les autres modules en accès libre']
+ :[`Sujets QCM de 40 items : ${f(ACC.I?IES_NB_SUJETS:Math.ceil(IES_NB_SUJETS/3),IES_NB_SUJETS)}`,`Exercices par thématique : ${f(E.filter(e=>!e.lock).length,E.length)}`,`Études de cas d'inspection : ${f(C.filter(x=>!x.lock).length,C.length)}`,'Guide <b>« Réussir son concours »</b> : 9 chapitres et 5 fiches outils, réservé aux abonnés','Cours : tous les autres modules en accès libre']}
+const waLink=(pc,pl)=>'https://wa.me/'+WA+'?text='+encodeURIComponent(`Bonjour, je souhaite m'abonner à MathPro Concours.\nProfil : ${PROFN[pc]}\nFormule : ${pl[1]} (${pl[2]} FCFA)\nCode appareil : ${DEVF}`);
+function vAbo(){const pc=aboProf||S.pc;const pn={C:'CAPES professionnel',I:'Inspecteur (IES)',B:'CAPES professionnel et Inspecteur (IES)'}[ACC.prof];
+ const st=ACC.state==='active'?`<div class="card" style="border:2px solid var(--ok)"><h2 style="margin-top:0">Abonnement actif</h2><p>Profil : <b>${pn}</b> · valable jusqu'au <b>${dateOf(ACC.exp)}</b> (${ACC.exp-today()+1} jour${ACC.exp-today()>0?'s':''} restant${ACC.exp-today()>0?'s':''}).</p><div class="row">${Object.entries(ACC.groups).map(([k,u])=>`<a class="btn y" href="${esc(u)}" target="_blank" rel="noopener">Rejoindre le ${GRPN[k]}</a>`).join('')}</div></div>`
+ :ACC.state==='expired'?`<div class="card lockc"><h2 style="margin-top:0">Abonnement expiré</h2><p>Votre abonnement (${pn}) a pris fin le ${dateOf(ACC.exp)}. Choisissez une formule ci-dessous pour le renouveler.</p></div>`
+ :ACC.state==='invalid'?`<div class="card lockc"><p style="margin:0">Le code enregistré n'est pas valable sur cet appareil. Demandez un nouveau code sur WhatsApp en indiquant votre code appareil.</p></div>`
+ :`<div class="card"><p style="margin:0">Vous utilisez l'<b>accès libre</b> : un tiers des sujets et des exercices de chaque rubrique, et les cours (hors guide de préparation).</p></div>`;
+ main.innerHTML=`<section class="band"><div class="wrap"><h1>Abonnement</h1>${aboMsg&&aboMsg!=='ok'?`<p class="retenir">${esc(aboMsg)}</p>`:''}${aboMsg==='ok'&&ACC.state==='active'?'<p class="retenir"><b>Code accepté.</b> Tous les contenus de votre profil sont débloqués.</p>':''}${st}
+ <h2 style="margin-top:28px">Ce que comprend l'abonnement</h2>
+ <div class="chips" role="group" aria-label="Profil">${['capes','ies'].map(k=>`<button class="chip ${k===pc?'on':''}" data-ap="${k}" aria-pressed="${k===pc}">${PROFN[k]}</button>`).join('')}</div>
+ <ul>${offre(pc).map(x=>`<li>${x}</li>`).join('')}<li>Accès au <b>${GRPN[pc]}</b> (échanges, annonces, entraide)</li></ul>
+ <h2 style="margin-top:28px">Formules · ${PROFN[pc]}</h2>
+ <div class="plans">${PLANS.map(p=>`<div class="plan ${p[0]==='a'?'best':''}"><h3 style="margin:0">${p[1]}</h3><div class="px">${p[2]} <small>FCFA ${p[3]}</small></div><p class="small mute" style="min-height:2.6em">${p[4]||'sans engagement'}</p><a class="btn ${p[0]==='a'?'y':''}" href="${waLink(pc,p)}" target="_blank" rel="noopener">CHOISIR</a></div>`).join('')}</div>
+ <p class="small mute">Pour les deux profils (CAPES et IES), précisez-le dans votre message.</p>
+ <h2 style="margin-top:28px">Comment s'abonner</h2>
+ <ol><li>Choisissez votre formule : WhatsApp s'ouvre avec un message prêt à envoyer au <b>${WA_TXT}</b> (il contient votre code appareil).</li><li>Effectuez le paiement selon les indications reçues sur WhatsApp.</li><li>Vous recevez un <b>code d'activation</b> : collez-le ci-dessous puis touchez « Activer ».</li><li>Rejoignez le groupe WhatsApp de votre profil depuis cette page.</li></ol>
+ <div class="f2"><div><label class="pick">Votre code appareil</label><span class="devc" id="devc">${DEVF}</span> <button class="btn s" data-copy="devc">Copier</button></div>
+ <div><label class="pick" for="acode">Saisir le code d'activation</label><input class="sel" id="acode" autocomplete="off" spellcheck="false" placeholder="ex. 4K7Q-…"><p class="row"><button class="btn y" id="aok">Activer</button></p><p id="amsg" role="status"></p></div></div>
+ <p class="small mute">Le code d'activation est lié à cet appareil. Si vous changez de téléphone ou effacez les données du navigateur, envoyez votre nouveau code appareil sur WhatsApp pour recevoir un nouveau code. Contact : <a href="https://wa.me/${WA}" target="_blank" rel="noopener">${WA_TXT}</a> (WhatsApp).</p>
+ </div></section>`;
+ aboMsg='';
+ main.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>{aboProf=b.dataset.ap;vAbo()});
+ $('#aok').onclick=async()=>{const c=$('#acode').value.trim();if(!c){$('#amsg').textContent='Collez d\'abord le code reçu.';return}$('#amsg').textContent='Vérification…';const m=await activate(c);aboMsg=m||'ok';vAbo();scrollTo(0,0)};
+}
+function accBand(){const pc=S.pc;return `<section class="band" style="padding-top:8px"><div class="wrap"><div class="card" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><div><h2 style="margin:0 0 6px">${hasAcc(pc)?'Abonnement actif':'Accès libre et abonnement'}</h2><p class="small" style="margin:0">${hasAcc(pc)?`Valable jusqu'au ${dateOf(ACC.exp)}.`:'Un tiers des sujets et des exercices est en accès libre. <b>Nouveau</b> : le guide « Réussir son concours » est offert aux abonnés. Abonnement : 5 000 FCFA par mois, 10 000 FCFA par trimestre ou 20 000 FCFA par an.'}</p></div><a class="btn ${hasAcc(pc)?'':'y'}" href="#abonnement">${hasAcc(pc)?'Mon abonnement':'S\'abonner'}</a></div></div></section>`}
+/* ---------- Routeur ---------- */
+const VIEWS={accueil:()=>{vAccueil();main.querySelector('section').insertAdjacentHTML('afterend',accBand())},cours:()=>vCours(),sujets:vSujets,entrainement:vEntr,abonnement:vAbo};
+async function route(){let h=(location.hash||'#accueil').slice(1);if(h.startsWith('activer=')){const c=decodeURIComponent(h.slice(8));aboMsg=await activate(c)||'ok';history.replaceState(null,'','#abonnement');h='abonnement'}const ok=ROUTES[S.pc].some(x=>x[0]===h);const r=VIEWS[h]&&ok?h:'accueil';if(r!=='sujets')sujetCur=null;document.querySelectorAll('#nav a').forEach(a=>{a.classList.toggle('on',a.dataset.r===r);if(a.dataset.r===r)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});clearInterval(tmr);VIEWS[r]();}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+initAcc().finally(()=>{setPc(S.pc);route()});
+}
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http')){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body>
+</html>
