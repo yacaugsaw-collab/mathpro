@@ -17,5 +17,13 @@ const EVAL_CFG = {
   min_minutes: 60,     // temps minimum de composition (minutes) avant de pouvoir remettre
   min_items_ies: 30,   // IES : nombre minimum d'items répondus (sur 40)
   min_car_capes: 50,   // CAPES : nombre minimum de caractères dans chaque cadre « Ma réponse »
-  report: 7            // abonnés sans copie remise : corrigé disponible N jours après l'épreuve
+  report: 7,           // abonnés sans copie remise : corrigé disponible N jours après l'épreuve
+
+  // Offres promotionnelles sur l'abonnement ANNUEL (CAPES pro et IES).
+  // du / au : dates incluses (de 0h le premier jour à 23h59 le dernier, heure de Ouagadougou).
+  // Pour ajouter une offre : copier une ligne, changer les dates, le titre et le prix. Pour en retirer une : supprimer sa ligne.
+  promos: [
+    { du: "2026-12-11", au: "2026-12-13", titre: "Offre Fête nationale",          annuel: "10 000" },
+    { du: "2026-12-14", au: "2026-12-20", titre: "Offre spéciale 1re évaluation", annuel: "10 000" }
+  ]
 };
