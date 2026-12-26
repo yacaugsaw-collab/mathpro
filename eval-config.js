@@ -27,3 +27,7 @@ const EVAL_CFG = {
     { du: "2026-12-14", au: "2026-12-20", titre: "Offre spéciale 1re évaluation", annuel: "10 000" }
   ]
 };
+
+/* Statistiques anonymes du Formateur : adresse du service de statistiques (Cloudflare Worker).
+   Laisser vide ("") pour ne rien envoyer. Exemple : "https://mathpro-stats.votrecompte.workers.dev/e" */
+var FORM_STATS_URL = "";

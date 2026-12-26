@@ -180,8 +180,8 @@ const tex=el=>{if(!el)return;if(window.renderMathInElement)renderMathInElement(e
 window.tex=tex;
 const copyBtn=(id)=>`<button class="btn s" data-copy="${id}">Copier le texte</button>`;
 
-const ROUTES={capes:[['accueil','Accueil'],['cours','Cours'],['sujets','Sujets types'],['entrainement','Entraînement'],['evaluations','Évaluations'],['abonnement','Abonnement']],
- ies:[['accueil','Accueil'],['cours','Cours'],['sujets','Sujets QCM'],['entrainement','Entraînement'],['evaluations','Évaluations'],['abonnement','Abonnement']],
+const ROUTES={capes:[['accueil','Accueil'],['cours','Cours'],['sujets','Sujets types'],['entrainement','Entraînement'],['formateur','Formateur'],['evaluations','Évaluations'],['abonnement','Abonnement']],
+ ies:[['accueil','Accueil'],['cours','Cours'],['sujets','Sujets QCM'],['entrainement','Entraînement'],['formateur','Formateur'],['evaluations','Évaluations'],['abonnement','Abonnement']],
  capesd:[['accueil','Accueil'],['cours','Cours et exercices'],['sujets','Concours blancs'],['entrainement','Mémo et QCM'],['abonnement','Abonnement']]};
 function setPc(p){if(!ROUTES[p])p='capes';S.pc=p;save();['capes','capesd','ies'].forEach(k=>{const b=$('#pc-'+k);b.classList.toggle('on',p===k);b.setAttribute('aria-pressed',p===k)});$('#nav').innerHTML=ROUTES[p].map(([h,l])=>`<a href="#${h}" data-r="${h}">${l}</a>`).join('');document.body.dataset.pc=p;}
 const FS=[0.9,1,1.1,1.2,1.35];const applyFs=()=>{document.documentElement.style.setProperty('--fs',FS[S.fs??1])};applyFs();
@@ -580,7 +580,7 @@ function vAbo(){const pc=aboProf||S.pc;const pn={C:'CAPES professionnel',I:'Insp
  main.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>{aboProf=b.dataset.ap;vAbo()});
  $('#aok').onclick=async()=>{const c=$('#acode').value.trim();if(!c){$('#amsg').textContent='Collez d\'abord le code reçu.';return}$('#amsg').textContent='Vérification…';const m=await activate(c);aboMsg=m||'ok';vAbo();scrollTo(0,0)};
 }
-function accBand(){const pc=S.pc,nx=nextEval(pc),pr=pc!=='capesd'&&!hasAcc(pc)?promoNow():null;return `<section class="band" style="padding-top:8px"><div class="wrap">${pr?`<p class="promo">${promoTxt(pr)} <a href="#abonnement">En profiter</a></p>`:''}${nx?`<div class="card gcard" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px"><div><h2 style="margin:0 0 6px">Prochaine évaluation mensuelle</h2><p class="small" style="margin:0"><b>${evName(nx)}</b> · ${evQuand(nx)}. Ouverte toute la journée, 4 heures dès que vous commencez ; corrigé PDF à la clôture pour les abonnés qui remettent leur copie.</p></div><a class="btn y" href="#eval-${nx.id}">${evState(nx)==='encours'?'Composer maintenant':'S\'inscrire'}</a></div>`:''}<div class="card" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><div><h2 style="margin:0 0 6px">${hasAcc(pc)?'Abonnement actif':'Accès libre et abonnement'}</h2><p class="small" style="margin:0">${hasAcc(pc)?`Valable jusqu'au ${dateOf(ACC.exp)}.`:pc==='capesd'?'Méthodes, énoncés, indices, fiches mémo, QCM et le concours blanc n°1 corrigé sont en accès libre. Abonnement : <b>5 000 FCFA par an</b> pour tous les corrigés détaillés et les PDF. Offert aux abonnés CAPES professionnel et IES.':'Un tiers des sujets et des exercices est en accès libre. <b>Nouveau</b> : le guide « Réussir son concours » est offert aux abonnés, ainsi que la rubrique CAPES direct. Abonnement : 5 000 FCFA par mois, 10 000 FCFA par trimestre ou 20 000 FCFA par an.'}</p></div><a class="btn ${hasAcc(pc)?'':'y'}" href="#abonnement">${hasAcc(pc)?'Mon abonnement':'S\'abonner'}</a></div></div></section>`}
+function accBand(){const pc=S.pc,nx=nextEval(pc),pr=pc!=='capesd'&&!hasAcc(pc)?promoNow():null;const fo=pc!=='capesd'?(()=>{const F=(S.form||{})[pc]||{};return `<div class="card gcard" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px"><div><h2 style="margin:0 0 6px">${F.diag?'Votre Formateur':'Nouveau : le Formateur'}</h2><p class="small" style="margin:0">${F.diag?(F.last===today()?'Séance du jour terminée. Revenez demain.':'Votre séance du jour vous attend.'):'Un diagnostic gratuit d\'une heure situe votre niveau dans chaque domaine de l\'épreuve, puis un programme de séances quotidiennes cible vos besoins.'}</p></div><a class="btn y" href="#formateur">${F.diag?'Ouvrir le Formateur':'Faire le diagnostic gratuit'}</a></div>`})():'';return `<section class="band" style="padding-top:8px"><div class="wrap">${fo}${pr?`<p class="promo">${promoTxt(pr)} <a href="#abonnement">En profiter</a></p>`:''}${nx?`<div class="card gcard" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px"><div><h2 style="margin:0 0 6px">Prochaine évaluation mensuelle</h2><p class="small" style="margin:0"><b>${evName(nx)}</b> · ${evQuand(nx)}. Ouverte toute la journée, 4 heures dès que vous commencez ; corrigé PDF à la clôture pour les abonnés qui remettent leur copie.</p></div><a class="btn y" href="#eval-${nx.id}">${evState(nx)==='encours'?'Composer maintenant':'S\'inscrire'}</a></div>`:''}<div class="card" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><div><h2 style="margin:0 0 6px">${hasAcc(pc)?'Abonnement actif':'Accès libre et abonnement'}</h2><p class="small" style="margin:0">${hasAcc(pc)?`Valable jusqu'au ${dateOf(ACC.exp)}.`:pc==='capesd'?'Méthodes, énoncés, indices, fiches mémo, QCM et le concours blanc n°1 corrigé sont en accès libre. Abonnement : <b>5 000 FCFA par an</b> pour tous les corrigés détaillés et les PDF. Offert aux abonnés CAPES professionnel et IES.':'Un tiers des sujets et des exercices est en accès libre. <b>Nouveau</b> : le guide « Réussir son concours » est offert aux abonnés, ainsi que la rubrique CAPES direct. Abonnement : 5 000 FCFA par mois, 10 000 FCFA par trimestre ou 20 000 FCFA par an.'}</p></div><a class="btn ${hasAcc(pc)?'':'y'}" href="#abonnement">${hasAcc(pc)?'Mon abonnement':'S\'abonner'}</a></div></div></section>`}
 /* ---------- CAPES direct ---------- */
 const CD=CAPESD;let KD=null;window.CD_P={};
 const CD_TOP={1:['Complexes, limites','Équation différentielle d\'ordre 1','Groupe des applications affines','Diagonalisation, suites couplées'],2:['Calcul intégral','DL et séries','Courbe paramétrée','Probabilités (QCM, Bayes)'],3:['Étude de fonction, asymptote','Intégrales généralisées, séries','Matrice non diagonalisable','Loi hypergéométrique, jeu'],4:['Complexes et géométrie','Équation différentielle d\'ordre 2','Arithmétique, groupe cyclique','Forme quadratique'],5:['Suites récurrentes (Héron)','Espace préhilbertien','Fonction définie par une intégrale','Loi exponentielle'],6:['Cycloïde','DL et séries (piège des équivalents)','Réduction sur les polynômes','Loi de Poisson']};
@@ -654,8 +654,179 @@ function vEntrD(){const tabs=[['memo','Fiches mémo'],['qcm','QCM d\'auto-évalu
  $('#qgo').onclick=()=>{const m=$('#qm').value;let pool=CD.qcm.filter(q=>!m||q.th===m).map(q=>({q:q.q,o:q.o,a:q.a,m:q.th,e:q.j||`La bonne réponse est la proposition (${'abcd'[q.a]}).`}));pool=pool.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]).slice(0,+$('#qn').value);Q={L:pool,i:0,ok:0,m:'CD-'+(m||'mix')};qShow()}}
 
 /* ---------- Routeur ---------- */
+/* ---------- Formateur : diagnostic, plan et séances quotidiennes ---------- */
+const FD={
+ ies:{nom:'Inspecteur (IES)',blocs:[['L','Lycée série C',1/3],['A','Contenus académiques L1-L2',1/3],['P','Pédagogie appliquée',1/3]],
+  doms:{L1:'Nombres complexes, similitudes, réflexions',L2:'Géométrie plane : barycentre, produit scalaire, lignes de niveau, coniques',L3:'Géométrie dans l\'espace',L4:'Fonctions, équations, calcul intégral',L5:'Suites',L6:'Arithmétique',L7:'Probabilités, dénombrement, statistiques',
+   A1:'Algèbre générale : ensembles, applications, groupes, anneaux',A2:'Polynômes',A3:'Algèbre linéaire : bases, rang, déterminants',A4:'Réduction et formes quadratiques',A5:'Géométrie affine euclidienne, isométries',A6:'Suites, séries, topologie de ℝ',A7:'Fonctions : continuité, dérivation, DL',A8:'Intégration et équations différentielles',
+   P1:'Programmes et curricula',P2:'Objectifs et taxonomie de Bloom',P3:'APC : situations d\'intégration',P4:'Didactique des mathématiques',P5:'Analyse a priori, erreurs, fiche pédagogique',P6:'Évaluation et docimologie',P7:'Encadrement, inspection, auteurs et concepts'}},
+ capes:{nom:'CAPES professionnel',blocs:[['C','Programmes, didactique et pédagogie',0.6],['D','Maîtrise de la discipline',0.4]],
+  doms:{C1:'Connaissance des programmes',C2:'Objectifs et taxonomie',C3:'APC : situations d\'intégration',C4:'Didactique : erreurs, obstacles, contrat',C5:'Conception d\'une séquence',C6:'Évaluation',C7:'Démonstration et raisonnement',
+   D1:'Post-primaire : calcul numérique et algébrique',D2:'Post-primaire : géométrie',D3:'Fonctions et calcul différentiel',D4:'Suites numériques',D5:'Calcul intégral et équations différentielles',D6:'Nombres complexes et transformations',D7:'Géométrie plane au lycée',D8:'Géométrie dans l\'espace',D9:'Arithmétique',D10:'Dénombrement, probabilités, statistiques'}}};
+const FST={A:['Acquis','var(--ok)'],F:['Fragile','var(--acc)'],R:['À renforcer','#c0392b']};
+const FBOX=[1,2,4,8,16];
+const FDUR=3600;
+const FNOTE=`<p class="small" style="border-left:4px solid var(--slate2);padding:8px 12px;background:var(--card);border-radius:6px"><b>Le Formateur n'est pas une IA.</b> Il ne génère aucun contenu et ne « devine » rien : il applique des règles pédagogiques fixes à vos réponses, et puise dans une banque d'items conçus, corrigés et relus par l'auteur de MathPro Concours.</p>`;
+const fClock=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+let FX={v:null};
+const fS=pc=>{S.form=S.form||{};return S.form[pc]=S.form[pc]||{}};
+const fBloc=(pc,d)=>FD[pc].blocs.find(b=>d.startsWith(b[0]));
+const fDoms=pc=>Object.keys(FD[pc].doms);
+const fLoad=src=>new Promise((res,rej)=>{if(document.querySelector(`script[data-f="${src}"]`))return res();const sc=document.createElement('script');sc.src=src;sc.dataset.f=src;sc.onload=res;sc.onerror=()=>rej(new Error(src));document.head.appendChild(sc)});
+const fDiagData=()=>window.FORM_DIAG_C?Promise.resolve():fLoad('data/formateur/diag.js');
+let FBANK_C=null;
+async function fBankC(){if(FBANK_C)return FBANK_C;await fDiagData();await fLoad('data/formateur/banque-capes.js');if(!KC)throw new Error('verrouillé');FBANK_C=(await decJ(KC,window.FORM_ENC_C)).concat(FORM_DIAG_C.filter(x=>x.dom==='D1'||x.dom==='D2'));return FBANK_C}
+/* statistiques anonymes (envoyées seulement si FORM_STATS_URL est défini dans eval-config.js) */
+let fUid=null;
+async function fId(){if(fUid)return fUid;const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mpc-form|'+DEV)));return fUid=[...h.slice(0,8)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function fQ(){try{return JSON.parse(localStorage.getItem('mpc_fq')||'[]')}catch(e){return[]}}
+async function fEvt(t,pc,d){const q=fQ();q.push({t,pc,d:d||{},ts:Date.now(),u:await fId(),ab:hasAcc(pc)?(ACC.trial?'essai':'abonné'):'libre'});try{localStorage.setItem('mpc_fq',JSON.stringify(q.slice(-300)))}catch(e){}fFlush()}
+let fBusy=false;
+async function fFlush(){const url=window.FORM_STATS_URL;if(!url||fBusy||!navigator.onLine)return;const q=fQ();if(!q.length)return;fBusy=true;
+ try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(q),keepalive:true});if(r.ok){const rest=fQ().slice(q.length);localStorage.setItem('mpc_fq',JSON.stringify(rest))}}catch(e){}fBusy=false}
+addEventListener('online',fFlush);
+/* items */
+const fKey=it=>it.id||it._k;
+function fItem(it,pc,n,tot,mode,sel,cert){
+ const dn=FD[pc].doms[it._d||it.dom]||'';
+ return `<div class="card qi" style="margin:12px 0"><p class="small mute">${n!=null?`Item ${n+1}${tot?' / '+tot:''} · `:''}<span class="tag">${esc(dn)}</span></p><h3>${it.q}</h3>
+ ${it.o.map((o,j)=>{const ok=it.a.includes(j),ch=sel&&sel.includes(j);const cls=mode==='corr'?(ok?'ok':(ch?'ko':'')):'';return `<label class="opt ${cls}" style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" data-o="${j}" ${ch?'checked':''} ${mode==='corr'?'disabled':''} style="width:20px;min-height:20px;margin-top:3px"><span><b>${LET[j]}.</b> ${o}</span></label>`}).join('')}
+ ${mode==='diag'?`<p class="small" style="margin:12px 0 4px"><b>Votre degré de certitude</b></p><div class="chips" role="radiogroup">${[['s','Sûr'],['h','Hésitant'],['r','Au hasard']].map(([k,l])=>`<button class="chip ${cert===k?'on':''}" data-cert="${k}" role="radio" aria-checked="${cert===k}">${l}</button>`).join('')}</div>`:''}
+ ${mode==='corr'?(()=>{const sc=scoreItem(it,sel||[]);return `<p class="retenir"><b>${sc.strict?'Item juste.':'Item faux.'}</b> Réponse(s) correcte(s) : <b>${it.a.map(i=>LET[i]).join(', ')}</b>${sel&&sel.length?' · vous avez coché : '+sel.map(i=>LET[i]).join(', '):' · aucune case cochée'}.<br>${it.e}</p>`})():''}</div>`}
+const fSel=z=>[...z.querySelectorAll('.qi input:checked')].map(x=>+x.dataset.o);
+/* diagnostic */
+async function fDiagItems(pc){await fDiagData();
+ if(pc==='capes')return FORM_DIAG_C.map(x=>({...x,_d:x.dom}));
+ const L=[];for(const [k,i,d] of FORM_DIAG_I){const s=await loadIES(k);L.push({...s[i],_k:k+'-'+i,_d:d})}return L}
+function fClass(pc,R){const st={},faux=[];
+ for(const d of fDoms(pc)){const r=R[d]||[];if(!r.length)continue;const n=r.length,ok=r.filter(x=>x.ok).length;
+  if(r.some(x=>!x.ok&&x.c==='s')){st[d]='R';faux.push(d);continue}
+  st[d]=ok===n?(r.every(x=>x.c==='s')?'A':'F'):(n>1&&ok>=n-1?'F':'R')}
+ return {st,faux}}
+const fM0={A:0.85,F:0.55,R:0.2};
+function fStatus(m){return m>=0.8?'A':m>=0.5?'F':'R'}
+function fPrio(pc,d){const F=fS(pc),b=fBloc(pc,d),nb=fDoms(pc).filter(x=>x.startsWith(b[0])).length;const m=(F.m||{})[d]??0.5;return b[2]/nb*(1-m)*((F.diag.faux||[]).includes(d)?1.5:1)}
+function fCal(pc,nj){const F=fS(pc),t=today(),dl=fDaysLeft(pc),m={...(F.m||{})},rec=[];
+ (F.hist||[]).filter(h=>h[0]>t-14&&h[1]!=='bilan').forEach(h=>rec.push([h[0],h[1]]));
+ const court=dl!=null&&dl>0&&dl<=30;const doms=fDoms(pc).filter(d=>d in m);const out=[];const n=Math.min(nj,dl!=null&&dl>0?dl:nj);
+ const need=d=>(court&&m[d]>=0.8)?0:(1-m[d])*((F.diag.faux||[]).includes(d)?1.5:1);
+ const off=F.last===t?1:0;
+ for(let j=0;j<n;j++){const day=t+j+off;
+  // 1) bloc : part des séances proche de son poids dans l'épreuve, pondéré par vos besoins
+  const B=FD[pc].blocs.map(([b,,w])=>{const ds=doms.filter(d=>d.startsWith(b));const nd=ds.reduce((a,d)=>a+need(d),0)/Math.max(1,ds.length);return {b,ds,T:w*nd}}).filter(x=>x.T>0);
+  if(!B.length)break;const sT=B.reduce((a,x)=>a+x.T,0);const tot=rec.length+1;
+  B.forEach(x=>{x.part=rec.filter(r=>r[1].startsWith(x.b)).length/tot;x.ecart=x.T/sT-x.part});B.sort((a,c)=>c.ecart-a.ecart);
+  // 2) domaine : le plus prioritaire du bloc, en évitant les répétitions récentes
+  const r14=d=>rec.filter(x=>x[0]>day-14&&x[1]===d).length;
+  const best=B[0].ds.map(d=>[d,need(d)/(1+r14(d))]).sort((a,c)=>c[1]-a[1])[0];if(!best||best[1]<=0)break;
+  const d=best[0];out.push([day,d]);rec.push([day,d]);m[d]=m[d]+0.25*(0.85-m[d])}
+ return out}
+function fRang(pc){const F=fS(pc);return fDoms(pc).filter(d=>F.m&&d in F.m).map(d=>[d,fPrio(pc,d)]).sort((a,b)=>b[1]-a[1])}
+const fJour=d=>new Date(DAY0+d*864e5).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+function fPlanBloc(pc,acc){const F=fS(pc),cal=fCal(pc,14),rg=fRang(pc).slice(0,6),dl=fDaysLeft(pc);const done=F.last===today();
+ return `<h3 style="margin-top:16px">Vos priorités</h3><ol class="small" style="margin:6px 0 0 18px;padding:0">${rg.map(([d])=>{const s=fStatus(F.m[d]);return `<li style="margin:4px 0"><b>${d}</b> ${esc(FD[pc].doms[d])} <span class="tag" style="background:${FST[s][1]};color:#fff">${FST[s][0]}</span>${(F.diag.faux||[]).includes(d)?' <span class="tag">faux savoir</span>':''}</li>`}).join('')}</ol>
+ <p class="small mute" style="margin-top:6px">Ordre calculé à partir du poids du domaine dans l'épreuve, de votre niveau et des faux savoirs.${dl!=null&&dl>0&&dl<=30?' <b>Moins de 30 jours avant le concours</b> : le plan se concentre sur les domaines non acquis qui pèsent le plus.':''}</p>
+ <h3 style="margin-top:16px">Programme des ${cal.length} prochains jours</h3><div>${cal.map(([day,d],j)=>{const st=fStatus(F.m[d]);return `<div style="display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid var(--line)${j===0?';font-weight:700':''}"><span class="small">${day===today()?'Aujourd\'hui':day===today()+1?'Demain':fJour(day)}</span><span class="small"><b>${d}</b> ${esc(FD[pc].doms[d])} <span class="tag" style="background:${FST[st][1]};color:#fff">${FST[st][0]}</span></span></div>`}).join('')}</div>
+ <p class="small mute">${acc?'Le programme se met à jour après chaque séance, selon vos résultats. Chaque séance reprend aussi les items manqués les jours précédents.':'Programme établi à partir de votre diagnostic. Il se met à jour après chaque séance.'}</p>${acc?'':fLock(pc)}`}
+function fLock(pc){const msg='https://wa.me/'+WA+'?text='+encodeURIComponent(`Bonjour, je souhaite m'abonner à MathPro Concours pour suivre le plan du Formateur.\nProfil : ${FD[pc].nom}\nCode appareil : ${DEVF}`);
+ return `<div class="card lockc" style="margin-top:12px"><p style="margin-top:0"><b>Les séances quotidiennes de ce programme sont réservées aux abonnés.</b> Votre diagnostic est conservé : dès que vous saisissez votre code d'activation, le programme démarre sans refaire le test. L'essai gratuit de 7 jours donne aussi accès aux séances.</p><p class="row"><a class="btn y s" href="#abonnement">Activer un code ou s'abonner</a><a class="btn s" href="${msg}" target="_blank" rel="noopener">S'abonner par WhatsApp</a><a class="btn s" href="${trialLink(pc)}" target="_blank" rel="noopener">Demander l'essai gratuit de 7 jours</a></p></div>`}
+function fDaysLeft(pc){const F=fS(pc);if(!F.exam)return null;const t=Date.parse(F.exam);return isNaN(t)?null:Math.ceil((t-Date.now())/864e5)}
+function fPlanTxt(pc){const F=fS(pc),st=F.diag.st,nR=Object.values(st).filter(x=>x==='R').length,nF=Object.values(st).filter(x=>x==='F').length;const dl=fDaysLeft(pc);
+ return `<b>${nR}</b> domaine${nR>1?'s':''} à renforcer et <b>${nF}</b> fragile${nF>1?'s':''} · séances de <b>${F.min||30} minutes</b> par jour${dl&&dl>0?` · <b>${dl} jours</b> avant le concours`:''}`}
+function fProfil(pc,showM){const F=fS(pc);return FD[pc].blocs.map(([b,nom,w])=>`<h3 style="margin-top:18px">${nom} <span class="small mute">(${Math.round(w*100)} % du profil)</span></h3>${fDoms(pc).filter(d=>d.startsWith(b)).map(d=>{const s=showM?fStatus((F.m||{})[d]??fM0[F.diag.st[d]]):F.diag.st[d];const m=Math.round(100*((F.m||{})[d]??fM0[F.diag.st[d]]));return `<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;margin:8px 0"><span class="small"><b>${d}</b> ${esc(FD[pc].doms[d])}${(F.diag.faux||[]).includes(d)?' <span class="tag" title="Réponse fausse donnée avec certitude">faux savoir</span>':''}</span><span class="tag" style="background:${FST[s][1]};color:#fff">${FST[s][0]}</span>${showM?`<div class="bar" style="grid-column:1/-1"><i style="width:${m}%"></i></div>`:''}</div>`}).join('')}`).join('')}
+function vForm(){const pc=S.pc;if(pc==='capesd'){location.hash='accueil';return}const F=fS(pc);fFlush();
+ if(hasAcc(pc)&&F.diag&&!F.conv){F.conv=1;save();fEvt('conversion',pc,{})}
+ if(FX.v==='diag')return fDiagRun();if(FX.v==='sess')return fSessRun();if(FX.v==='revue')return fRevue();
+ if(!F.diag)return fIntro();return fBoard()}
+function fIntro(){const pc=S.pc,F=fS(pc),nb=pc==='ies'?44:41;
+ main.innerHTML=`<section class="band"><div class="wrap"><span class="tag y">Nouveau</span><h1 style="margin-top:10px">Formateur — ${FD[pc].nom}</h1>
+ <p>Le Formateur commence par un <b>diagnostic gratuit</b> de ${nb} items, <b>chronométré à 1 heure</b>, qui situe votre niveau dans chacun des ${fDoms(pc).length} domaines de l'épreuve. Il vous propose ensuite un <b>plan de renforcement</b> et une <b>séance courte chaque jour</b>, centrée sur vos besoins, avec la révision des items manqués.</p>
+ <div class="card"><h2 style="margin-top:0">Avant de commencer</h2><div class="f2"><div><label class="pick" for="fx">Date prévue du concours (facultatif)</label><input class="sel" type="date" id="fx" value="${F.exam||''}"></div><div><label class="pick" for="fm">Temps disponible par jour</label><select class="sel" id="fm">${[15,30,45].map(m=>`<option value="${m}" ${(F.min||30)==m?'selected':''}>${m} minutes</option>`).join('')}</select></div></div>
+ <p class="small">Pour chaque item, cochez la ou les propositions justes, puis indiquez votre degré de certitude. Une réponse fausse donnée avec certitude signale un <b>faux savoir</b> : c'est le point le plus urgent à travailler. Le diagnostic dure <b>1 heure au total</b>. Il peut se faire en ${FD[pc].blocs.length} parties : le chronomètre s'arrête pendant les pauses et reprend où il s'était arrêté. À la fin du temps, les items non traités comptent comme non réussis.</p>
+ <p class="row"><button class="btn y" id="fgo">${F.dg&&F.dg.i?'Reprendre le diagnostic':'Commencer le diagnostic'}</button></p></div>
+ <p class="small mute">Le diagnostic, le profil et le programme de renforcement sont en accès libre. Les séances quotidiennes et les bilans de suivi sont réservés aux abonnés (essai gratuit de 7 jours compris).</p>${FNOTE}</div></section>`;
+ $('#fgo').onclick=()=>{F.exam=$('#fx').value||'';F.min=+$('#fm').value;if(!F.dg){F.dg={i:0,R:[],t:0};fEvt('diag_debut',pc,{min:F.min})}save();FX.v='diag';vForm()}}
+let fTm=null;
+function fStop(){clearInterval(fTm);fTm=null}
+function fTick(L){fStop();const pc=S.pc,F=fS(pc);let t0=Date.now(),base=F.dg.t||0;
+ fTm=setInterval(()=>{if(!F.dg||FX.v!=='diag'||!$('#ftm')){fStop();return}const used=base+(Date.now()-t0)/1000;F.dg.t=Math.round(used);if(F.dg.t%10===0)save();const left=FDUR-used;$('#ftm').textContent=fClock(left);if(left<=300)$('#ftm').style.color='#c0392b';
+  if(left<=0){fStop();while(F.dg.i<L.length){const it=L[F.dg.i];F.dg.R[F.dg.i]={k:fKey(it),d:it._d,s:[],ok:false,c:'x'};F.dg.i++}save();fDiagEnd(L,true)}},1000)}
+async function fDiagRun(){const pc=S.pc,F=fS(pc);main.innerHTML='<section class="band"><div class="wrap"><p class="mute">Préparation du diagnostic…</p></div></section>';
+ let L;try{L=await fDiagItems(pc)}catch(e){main.innerHTML='<section class="band"><div class="wrap"><p>Diagnostic indisponible : vérifiez votre connexion, puis réessayez.</p></div></section>';return}
+ const show=()=>{const i=F.dg.i;if(i>=L.length)return fDiagEnd(L);const it=L[i];const bl=fBloc(pc,it._d);const nb=L.filter(x=>x._d.startsWith(bl[0])).length,ib=L.slice(0,i).filter(x=>x._d.startsWith(bl[0])).length;
+  main.innerHTML=`<section class="band"><div class="wrap"><div class="row" style="justify-content:space-between"><button class="btn s" id="fq">← Pause : enregistrer et quitter</button><span class="timer" id="ftm" aria-live="off" title="Temps restant">${fClock(FDUR-(F.dg.t||0))}</span></div><h1 style="margin-top:12px">Diagnostic</h1><p class="small mute">Partie ${FD[pc].blocs.indexOf(bl)+1} / ${FD[pc].blocs.length} : ${bl[1]} · item ${ib+1} sur ${nb}</p><div class="bar"><i style="width:${100*i/L.length}%"></i></div><div id="fz">${fItem(it,pc,i,L.length,'diag')}</div><p class="row"><button class="btn y" id="fv" disabled>Valider</button></p><p class="small mute">Choisissez un degré de certitude pour valider. Les corrections sont données à la fin du diagnostic.</p></div></section>`;
+  const z=$('#fz');tex(z);let cert=null;fTick(L);
+  z.querySelectorAll('[data-cert]').forEach(b=>b.onclick=()=>{cert=b.dataset.cert;z.querySelectorAll('[data-cert]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});$('#fv').disabled=false});
+  $('#fq').onclick=()=>{fStop();FX.v=null;vForm()};
+  $('#fv').onclick=()=>{const sel=fSel(z);F.dg.R[i]={k:fKey(it),d:it._d,s:sel,ok:!!scoreItem(it,sel).strict,c:cert};F.dg.i=i+1;save();
+   if(F.dg.i<L.length&&!L[F.dg.i]._d.startsWith(bl[0])){main.innerHTML=`<section class="band"><div class="wrap"><div class="card"><h2 style="margin-top:0">Partie ${FD[pc].blocs.indexOf(bl)+1} terminée</h2><p>Vous pouvez enchaîner avec la partie suivante ou faire une pause : votre progression est enregistrée.</p><p class="row"><button class="btn y" id="fn">Partie suivante</button><button class="btn" id="fp">Faire une pause</button></p></div></div></section>`;fStop();$('#fn').onclick=show;$('#fp').onclick=()=>{FX.v=null;vForm()};scrollTo(0,0);return}
+   show();scrollTo(0,0)}};
+ show()}
+function fDiagEnd(L,horsTemps){fStop();const pc=S.pc,F=fS(pc),R={};F.dg.R.forEach(r=>{(R[r.d]=R[r.d]||[]).push(r)});const {st,faux}=fClass(pc,R);
+ F.diag={date:today(),st,faux,res:F.dg.R,t:Math.min(FDUR,F.dg.t||0),nt:F.dg.R.filter(r=>r.c==='x').length};F.m={};for(const d in st)F.m[d]=fM0[st[d]];F.start=F.start||today();F.next=today()+14;delete F.dg;save();
+ fEvt('diag_fin',pc,{st,faux,ok:F.diag.res.filter(r=>r.ok).length,n:F.diag.res.length,min:F.min,exam:F.exam?1:0,duree:F.diag.t,nt:F.diag.nt});FX.v=null;fResult()}
+function fResult(){const pc=S.pc,F=fS(pc);const acc=hasAcc(pc);
+ main.innerHTML=`<section class="band"><div class="wrap"><h1>Votre profil</h1><p>Diagnostic terminé${F.diag.nt?' (temps écoulé)':''} : <b>${F.diag.res.filter(r=>r.ok).length} items justes sur ${F.diag.res.length}</b>, en ${Math.round((F.diag.t||0)/60)} minutes${F.diag.nt?` ; ${F.diag.nt} item${F.diag.nt>1?'s':''} non traité${F.diag.nt>1?'s':''}, compté${F.diag.nt>1?'s':''} comme non réussi${F.diag.nt>1?'s':''}`:''}.</p>
+ <div class="card" style="border:2px solid var(--yel)"><h2 style="margin-top:0">Plan proposé</h2><p>${fPlanTxt(pc)}.</p><p class="small">Chaque séance porte sur le domaine prévu ce jour-là, puis reprend les items que vous avez manqués, selon un rythme de révision espacée (le lendemain, puis 2, 4, 8 et 16 jours plus tard). Un mini-bilan toutes les deux semaines met votre profil à jour.</p>
+ ${acc?'<p class="row"><button class="btn y" id="fs">Commencer la séance du jour</button></p>':''}${fPlanBloc(pc,acc)}</div>
+ <div class="card" style="margin-top:16px">${fProfil(pc,false)}</div><p class="row" style="margin-top:16px"><button class="btn" id="fr">Voir la correction du diagnostic</button><a class="btn" href="#formateur" id="fb">Tableau de bord</a></p>${FNOTE}</div></section>`;
+ if($('#fs'))$('#fs').onclick=()=>fSessStart(false);$('#fr').onclick=()=>{FX.v='revue';vForm()};$('#fb').onclick=e=>{e.preventDefault();FX.v=null;vForm()};scrollTo(0,0)}
+async function fRevue(){const pc=S.pc,F=fS(pc);main.innerHTML='<section class="band"><div class="wrap"><p class="mute">Chargement…</p></div></section>';let L;try{L=await fDiagItems(pc)}catch(e){main.innerHTML='<section class="band"><div class="wrap"><p>Correction indisponible hors connexion pour l\'instant.</p></div></section>';return}
+ main.innerHTML=`<section class="band"><div class="wrap"><button class="btn s" id="fb">← Tableau de bord</button><h1 style="margin-top:12px">Correction du diagnostic</h1>${L.map((it,i)=>{const r=(F.diag.res||[])[i]||{s:[]};return fItem(it,pc,i,L.length,'corr',r.s)}).join('')}</div></section>`;tex(main);$('#fb').onclick=()=>{FX.v=null;vForm()}}
+/* tableau de bord */
+function fStreak(pc){const F=fS(pc);if(!F.last)return 0;return F.last>=today()-1?F.streak||0:0}
+function fDue(pc){const F=fS(pc),B=F.box||{},t=today();return Object.keys(B).filter(k=>B[k][1]<=t)}
+function fBoard(){const pc=S.pc,F=fS(pc),acc=hasAcc(pc),dl=fDaysLeft(pc),done=F.last===today();const ns=(F.hist||[]).length;const due=fDue(pc).length;const rb=acc&&today()>=(F.next||0);
+ main.innerHTML=`<section class="band"><div class="wrap"><h1>Formateur — ${FD[pc].nom}</h1>
+ <div class="stats"><div><b>${dl!=null?(dl>0?dl:'—'):'—'}</b>jours avant le concours</div><div><b>${ns}</b>séance${ns>1?'s':''} réalisée${ns>1?'s':''}</div><div><b>${fStreak(pc)}</b>jour${fStreak(pc)>1?'s':''} consécutif${fStreak(pc)>1?'s':''}</div><div><b>${due}</b>item${due>1?'s':''} à revoir</div></div>
+ <div class="card" style="margin-top:16px;border:2px solid var(--yel)"><h2 style="margin-top:0">${done?'Séance du jour terminée':'Séance du jour'}</h2><p class="small">${fPlanTxt(pc)}.</p>
+ ${acc?`<p class="row">${done?'<span class="small">Revenez demain pour la suite du plan.</span><button class="btn" id="fs2">Séance supplémentaire</button>':'<button class="btn y" id="fs">Commencer la séance du jour</button>'}${rb?'<button class="btn" id="frb">Faire le mini-bilan</button>':''}</p>${rb?'<p class="small mute">Le mini-bilan (un item par domaine) met votre profil à jour toutes les deux semaines.</p>':''}`:''}${fPlanBloc(pc,acc)}</div>
+ <div class="card" style="margin-top:16px"><h2 style="margin-top:0">Progrès par domaine</h2>${fProfil(pc,true)}</div>
+ <details class="card" style="margin-top:16px"><summary><b>Réglages et sauvegarde</b></summary><div class="f2" style="margin-top:12px"><div><label class="pick" for="fx">Date prévue du concours</label><input class="sel" type="date" id="fx" value="${F.exam||''}"></div><div><label class="pick" for="fm">Temps par jour</label><select class="sel" id="fm">${[15,30,45].map(m=>`<option value="${m}" ${(F.min||30)==m?'selected':''}>${m} minutes</option>`).join('')}</select></div></div><p class="row"><button class="btn s" id="fsv">Enregistrer les réglages</button><button class="btn s" id="frv">Correction du diagnostic</button></p>
+ <p class="small" style="margin-top:16px"><b>Code de sauvegarde.</b> Votre progression est enregistrée sur cet appareil. Pour la retrouver sur un autre appareil ou après une réinstallation, copiez ce code et gardez-le, puis collez-le ci-dessous sur le nouvel appareil.</p><textarea class="sel" id="fcode" rows="3" style="width:100%;font-family:monospace;font-size:.75rem" readonly></textarea><p class="row"><button class="btn s" id="fcp">Copier le code</button></p>
+ <label class="pick" for="fimp">Restaurer une progression</label><textarea class="sel" id="fimp" rows="2" style="width:100%;font-family:monospace;font-size:.75rem" placeholder="Collez ici un code de sauvegarde"></textarea><p class="row"><button class="btn s" id="fim">Restaurer</button><button class="btn s" id="fz0">Refaire le diagnostic</button></p><p class="small" id="fmsg"></p></div></details>${FNOTE}</div></section>`;
+ $('#fcp').onclick=async()=>{const el=$('#fcode');try{await navigator.clipboard.writeText(el.value);$('#fcp').textContent='Copié'}catch(e){el.select();$('#fcp').textContent='Code sélectionné : copiez-le'}};
+ $('#fcode').value=btoa(unescape(encodeURIComponent(JSON.stringify({v:1,pc,f:F}))));
+ if($('#fs'))$('#fs').onclick=()=>fSessStart(false);if($('#fs2'))$('#fs2').onclick=()=>fSessStart(false);if($('#frb'))$('#frb').onclick=()=>fSessStart(true);
+ $('#fsv').onclick=()=>{F.exam=$('#fx').value||'';F.min=+$('#fm').value;save();fBoard()};$('#frv').onclick=()=>{FX.v='revue';vForm()};
+ $('#fim').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('#fimp').value.trim()))));if(o.v!==1||o.pc!==pc||!o.f.diag)throw 0;S.form[pc]=o.f;save();fBoard()}catch(e){$('#fmsg').textContent='Ce code de sauvegarde n\'est pas valable pour ce parcours.'}};
+ $('#fz0').onclick=()=>{if(!confirm('Refaire le diagnostic remplace votre profil actuel. Votre historique de séances est conservé. Continuer ?'))return;F.prev=F.diag;delete F.diag;F.dg={i:0,R:[],t:0};save();fEvt('diag_debut',pc,{refait:1});FX.v='diag';vForm()}}
+/* séances */
+function fDomJour(pc){const c=fCal(pc,1);if(c.length)return c[0][1];return fRang(pc)[0][0]}
+async function fPool(pc,dom){if(pc==='capes')return (await fBankC()).filter(x=>!dom||x.dom===dom).map(x=>({...x,_d:x.dom}));
+ const ix=dom?FORM_IDX_I[dom].map(p=>[...p,dom]):Object.entries(FORM_IDX_I).flatMap(([d,a])=>a.map(p=>[...p,d]));return ix.map(([k,i,d])=>({_k:k+'-'+i,_d:d,_ki:[k,i]}))}
+async function fResolve(pc,L){if(pc==='capes')return L;const out=[];for(const x of L){if(!x._ki){out.push(x);continue}const s=await loadIES(x._ki[0]);out.push({...s[x._ki[1]],_k:x._k,_d:x._d})}return out}
+const fShuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+async function fSessStart(bilan){const pc=S.pc,F=fS(pc);if(!hasAcc(pc)){location.hash='abonnement';return}
+ main.innerHTML='<section class="band"><div class="wrap"><p class="mute">Préparation de la séance…</p></div></section>';
+ try{await fDiagData();const n={15:5,30:10,45:15}[F.min||30],seen=F.seen||{},B=F.box||{};let L=[],dom=null;
+  if(bilan){for(const d of fDoms(pc)){const p=fShuf((await fPool(pc,d)).filter(x=>!seen[fKey(x)]));if(p.length)L.push(p[0])}}
+  else{dom=fDomJour(pc);const due=fShuf(fDue(pc)).slice(0,Math.floor(n/3));const all=await fPool(pc,null);const byK={};all.forEach(x=>byK[fKey(x)]=x);
+   L=due.map(k=>byK[k]).filter(Boolean);const p=await fPool(pc,dom);let fresh=fShuf(p.filter(x=>!seen[fKey(x)]&&!L.includes(x)));
+   if(fresh.length<n-L.length)fresh=fresh.concat(fShuf(p.filter(x=>seen[fKey(x)]&&!L.includes(x))).sort((a,b)=>(B[fKey(a)]||[9])[0]-(B[fKey(b)]||[9])[0]));
+   L=L.concat(fresh.slice(0,n-L.length))}
+  L=await fResolve(pc,L);FX={v:'sess',L,i:0,ok:0,res:[],dom,bilan};vForm()}
+ catch(e){main.innerHTML=`<section class="band"><div class="wrap"><p>Séance indisponible pour le moment (${esc(e.message)}). Vérifiez votre connexion et votre code d'activation.</p></div></section>`}}
+function fSessRun(){const pc=S.pc,F=fS(pc),X=FX;if(X.i>=X.L.length)return fSessEnd();const it=X.L[X.i];
+ const head=X.bilan?'Mini-bilan : un item par domaine':`Domaine du jour : <b>${esc(FD[pc].doms[X.dom])}</b>`;
+ main.innerHTML=`<section class="band"><div class="wrap"><button class="btn s" id="fq">← Quitter la séance</button><h1 style="margin-top:12px">${X.bilan?'Mini-bilan':'Séance du jour'}</h1><p class="small">${head} · item ${X.i+1} sur ${X.L.length}${F.box&&F.box[fKey(it)]?' · <span class="tag">révision</span>':''}</p><div class="bar"><i style="width:${100*X.i/X.L.length}%"></i></div><div id="fz">${fItem(it,pc,X.i,X.L.length,'q')}</div><p class="row"><button class="btn y" id="fv">Valider</button></p></div></section>`;
+ const z=$('#fz');tex(z);$('#fq').onclick=()=>{if(X.res.length&&!confirm('Quitter la séance ? Les items déjà traités sont enregistrés.'))return;fSessEnd(true)};
+ $('#fv').onclick=()=>{const sel=fSel(z),ok=!!scoreItem(it,sel).strict;X.res.push({k:fKey(it),d:it._d,ok});if(ok)X.ok++;fLeit(pc,fKey(it),ok);
+  z.innerHTML=fItem(it,pc,X.i,X.L.length,'corr',sel);tex(z);$('#fv').textContent=X.i+1<X.L.length?'Item suivant':'Voir le bilan';$('#fv').onclick=()=>{X.i++;fSessRun();scrollTo(0,0)}}}
+function fLeit(pc,k,ok){const F=fS(pc);F.box=F.box||{};F.seen=F.seen||{};F.seen[k]=1;const b=F.box[k];
+ if(ok){if(b){const nb=Math.min(5,b[0]+1);if(b[0]>=5)delete F.box[k];else F.box[k]=[nb,today()+FBOX[nb-1]]}}else F.box[k]=[1,today()+1];save()}
+function fSessEnd(quit){const pc=S.pc,F=fS(pc),X=FX,t=today();FX={v:null};if(!X.res||!X.res.length){vForm();return}
+ const byD={};X.res.forEach(r=>{(byD[r.d]=byD[r.d]||[]).push(r.ok?1:0)});const w=X.bilan?0.5:0.3;
+ for(const d in byD){const rate=byD[d].reduce((a,b)=>a+b,0)/byD[d].length;const m=(F.m||{})[d]??0.5;F.m[d]=Math.round(((1-w)*m+w*rate)*100)/100}
+ if(F.last!==t){F.streak=F.last===t-1?(F.streak||0)+1:1;F.last=t}
+ F.hist=(F.hist||[]).concat([[t,X.bilan?'bilan':X.dom,X.res.length,X.ok]]).slice(-400);if(X.bilan)F.next=t+14;save();
+ fEvt(X.bilan?'bilan':'seance',pc,{dom:X.dom,n:X.res.length,ok:X.ok,faux:X.res.filter(r=>!r.ok).map(r=>r.k).slice(0,20),m:X.bilan?F.m:undefined});
+ const pcR=Math.round(100*X.ok/X.res.length);
+ main.innerHTML=`<section class="band"><div class="wrap"><div class="card" style="border:2px solid var(--ok)"><h2 style="margin-top:0">${X.ok} / ${X.res.length} items justes</h2><p>${pcR>=80?'Très bien : ce domaine se consolide.':pcR>=50?'Bonne base : les items manqués reviendront dans les prochains jours.':'Ce domaine demande encore du travail : relisez les explications, les items manqués reviendront demain.'}</p><p class="small">${fStreak(pc)>1?`Vous travaillez depuis <b>${fStreak(pc)} jours consécutifs</b>. `:''}${Object.keys(byD).map(d=>`${d} : ${FST[fStatus(F.m[d])][0].toLowerCase()}`).join(' · ')}</p><p class="row"><button class="btn y" id="fb">Tableau de bord</button><a class="btn" href="#cours">Revoir le cours</a></p></div></div></section>`;
+ $('#fb').onclick=()=>vForm();scrollTo(0,0)}
+
 const VD={accueil:()=>{vAccueilD();main.querySelector('section').insertAdjacentHTML('afterend',accBand())},cours:vCoursD,sujets:vSujetsD,entrainement:vEntrD,abonnement:vAbo};
-const VIEWS={evaluations:vEvals,accueil:()=>{vAccueil();main.querySelector('section').insertAdjacentHTML('afterend',accBand())},cours:()=>vCours(),sujets:vSujets,entrainement:vEntr,abonnement:vAbo};
+const VIEWS={formateur:vForm,evaluations:vEvals,accueil:()=>{vAccueil();main.querySelector('section').insertAdjacentHTML('afterend',accBand())},cours:()=>vCours(),sujets:vSujets,entrainement:vEntr,abonnement:vAbo};
 document.addEventListener('click',e=>{if(e.defaultPrevented)return;const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');if(h!==location.hash&&!(h==='#accueil'&&!location.hash))return;e.preventDefault();if(h==='#sujets')sujetCur=null;route();scrollTo(0,0)});
 async function route(){let h=(location.hash||'#accueil').slice(1);if(h.startsWith('eval-')){const ev=EVALS.find(e=>e.id===h.slice(5));if(ev){if(S.pc!==ev.pc){S.pc=ev.pc;save();setPc(ev.pc)}document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r==='evaluations'));vEval(ev);return}}
  if(h.startsWith('activer=')){const c=decodeURIComponent(h.slice(8));aboMsg=await activate(c)||'ok';history.replaceState(null,'','#abonnement');h='abonnement'}const ok=ROUTES[S.pc].some(x=>x[0]===h);const r=VIEWS[h]&&ok?h:'accueil';if(r!=='sujets')sujetCur=null;document.querySelectorAll('#nav a').forEach(a=>{a.classList.toggle('on',a.dataset.r===r);if(a.dataset.r===r)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});clearInterval(tmr);(S.pc==='capesd'?VD:VIEWS)[r]();}
